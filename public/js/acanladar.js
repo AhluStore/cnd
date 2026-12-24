@@ -1,8 +1,22 @@
 (function($) {
 
-    $("body").append(` <style>.elegant-calencar{max-width:700px;text-align:center;position:relative;margin:0 auto;overflow:hidden;border-radius:5px;-webkit-box-shadow:0 19px 27px -20px rgba(0,0,0,.16);-moz-box-shadow:0 19px 27px -20px rgba(0,0,0,.16);box-shadow:0 19px 27px -20px rgba(0,0,0,.16)}.elegant-calencar .wrap-header{position:relative;width:100%;background:#39cb75}@media (max-width:767.98px){.elegant-calencar .wrap-header{width:100%;padding-bottom: 8px}}.elegant-calencar .header1{width:100%;position:relative}.elegant-calencar .header1
-     .next-button,.elegant-calencar .header1 .pre-button{cursor:pointer;width:1em;height:1em;line-height:1em;border-radius:50%;position:absolute;top:50%;-webkit-transform:translateY(-50%);-ms-transform:translateY(-50%);transform:translateY(-50%);font-size:18px}.elegant-calencar .header1 .next-button i,.elegant-calencar .header1 .pre-button i,.elegant-calencar #today{color:#fff}.elegant-calencar .pre-button{left:5px}.elegant-calencar .next-button{right:5px}.elegant-calencar .head-day{font-size:8em;line-height:1;color:#fff}.elegant-calencar .head-month{line-height:1;color:#fff;font-size:18px;text-transform:uppercase}.elegant-calencar .calendar-wrap{width:100%;background:#fff;padding:8px}.elegant-calencar .calendar{width:100%}.elegant-calencar .calendar tr{height:3em}.elegant-calencar thead tr{color:#000;font-weight:700}.elegant-calencar tbody tr{color:#000}.elegant-calencar tbody td{width:14%;border-radius:50%;cursor:pointer;-webkit-transition:.2s ease-in;-o-transition:.2s ease-in;transition:.2s ease-in;position:relative;z-index:0}.elegant-calencar tbody td:after{position:absolute;top:50%;left:0;right:0;bottom:0;content:'';width:44px;height:44px;margin:0 auto;-webkit-transform:translateY(-50%);-ms-transform:translateY(-50%);transform:translateY(-50%);border-radius:50%;-webkit-transition:.3s;-o-transition:.3s;transition:.3s;z-index:-1}@media (prefers-reduced-motion:reduce){.elegant-calencar tbody td:after{-webkit-transition:none;-o-transition:none;transition:none}}.elegant-calencar tbody td:hover,.selected{color:#fff;border:none}.elegant-calencar tbody td:hover:after,.selected:after{background:#2a3246}.elegant-calencar tbody td:active{-webkit-transform:scale(.7);-ms-transform:scale(.7);transform:scale(.7)}#today:after{background:#39cb75}.elegant-calencar #disabled{cursor:default;background:#fff}.elegant-calencar #disabled:hover{background:#fff;color:#c9c9c9}#disabled:hover:after{background:0 0}.elegant-calencar .reset{display:block;position:absolute;right:.5em;top:.5em;z-index:999;color:rgba(255,255,255,.7);cursor:pointer;padding:0 .5em;border:1px solid rgba(255,255,255,.4);border-radius:4px;-webkit-transition:.3s;-o-transition:.3s;transition:.3s;text-transform:uppercase;font-size:11px}.elegant-calencar .reset:hover{color:#fff;border-color:#fff}.elegant-calencar .reset:active{-webkit-transform:scale(.8);-ms-transform:scale(.8);transform:scale(.8)}</style>`);
-
+      var loaded = 0;
+  function init(){
+    if(loaded==0){
+        loaded =1;
+     
+      var str = `.elegant-calencar{max-width:700px;text-align:center;position:relative;margin:0 auto;overflow:hidden;border-radius:5px;-webkit-box-shadow:0 19px 27px -20px rgba(0,0,0,.16);box-shadow:0 19px 27px -20px rgba(0,0,0,.16)}.elegant-calencar .wrap-header{position:relative;width:100%;background:#39cb75}@media (max-width:767.98px){.elegant-calencar .wrap-header{width:100%;padding-bottom: 8px}}.elegant-calencar .header1{width:100%;position:relative}.elegant-calencar .header1
+     .next-button,.elegant-calencar .header1 .pre-button{cursor:pointer;width:1em;height:1em;line-height:1em;border-radius:50%;position:absolute;top:50%;-webkit-transform:translateY(-50%);-ms-transform:translateY(-50%);transform:translateY(-50%);font-size:18px}.elegant-calencar .header1 .next-button i,.elegant-calencar .header1 .pre-button i,.elegant-calencar #today{color:#fff}.elegant-calencar .pre-button{left:5px}.elegant-calencar .next-button{right:5px}.elegant-calencar .head-day{font-size:8em;line-height:1;color:#fff}.elegant-calencar .head-month{line-height:1;color:#fff;font-size:18px;text-transform:uppercase}.elegant-calencar .calendar-wrap{width:100%;background:#fff;padding:8px}.elegant-calencar .calendar{width:100%}.elegant-calencar .calendar tr{height:3em}.elegant-calencar thead tr{color:#000;font-weight:700}.elegant-calencar tbody tr{color:#000}.elegant-calencar tbody td{width:14%;border-radius:50%;cursor:pointer;-webkit-transition:.2s ease-in;transition:.2s ease-in;position:relative;z-index:0}.elegant-calencar tbody td:after{position:absolute;top:50%;left:0;right:0;bottom:0;content:'';width:44px;height:44px;margin:0 auto;-webkit-transform:translateY(-50%);-ms-transform:translateY(-50%);transform:translateY(-50%);border-radius:50%;-webkit-transition:.3s;transition:.3s;z-index:-1}@media (prefers-reduced-motion:reduce){.elegant-calencar tbody td:after{-webkit-transition:none;transition:none}}.elegant-calencar tbody td:hover,.selected{color:#fff;border:none}.elegant-calencar tbody td:hover:after,.selected:after{background:#2a3246}.elegant-calencar tbody td:active{-webkit-transform:scale(.7);-ms-transform:scale(.7);transform:scale(.7)}#today:after{background:#39cb75}.elegant-calencar #disabled{cursor:default;background:#fff}.elegant-calencar #disabled:hover{background:#fff;color:#c9c9c9}#disabled:hover:after{background:0 0}.elegant-calencar .reset{display:block;position:absolute;right:.5em;top:.5em;z-index:999;color:rgba(255,255,255,.7);cursor:pointer;padding:0 .5em;border:1px solid rgba(255,255,255,.4);border-radius:4px;-webkit-transition:.3s;transition:.3s;text-transform:uppercase;font-size:11px}.elegant-calencar .reset:hover{color:#fff;border-color:#fff}.elegant-calencar .reset:active{-webkit-transform:scale(.8);-ms-transform:scale(.8);transform:scale(.8)}`;
+      var aa = $("#csscompile");
+      if(aa.length==0){ 
+         $("body").append(`<style>${str}</style>`);
+      }else{
+         aa.append(str);
+      }
+      
+    }
+  }
+ 
 
   var tmp = `<div class="elegant-calencar d-md-flex">
                         <div class="wrap-header d-flex align-items-center">
@@ -92,6 +106,7 @@
     
     $.fn.ACalandar= function(options){ 
         return this.each(function(){
+            init();
             var id= "ACalandarid"+Date.now();
             var ele = $(this);
             ele.html(tmp);

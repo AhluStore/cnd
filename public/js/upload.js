@@ -1,4 +1,9 @@
 (function(win){
+
+  if(win.uploadFiles){
+    return;
+  }
+
    function calculateAspectRatioFit(srcWidth, srcHeight, maxWidth, maxHeight) {
 
     var ratio = Math.min(maxWidth / srcWidth, maxHeight / srcHeight);
@@ -128,7 +133,7 @@ function base64MimeType(encoded) {
              f.id = Date.now();
              readURL(f,function(e){
                f.base64 = e;
-              callback(f,function(data){
+              callback.call(f,f,function(data){
                 console.log(data);
               });
               // callback = null;
@@ -171,6 +176,15 @@ function base64MimeType(encoded) {
         });
     }
 };
+setTimeout(function() {
+  $.fn.imgUpload = function(options) {
+     return this.each(function(){
+        var me = $(this);
+        var n = File.imgUpload(me,options);
+        me.data("imgUpload",n);
+     });
+  };
+},1000);
 File.imgUpload=  function (ele,options){
     if(options.height){
       ele.height(options.height);
@@ -186,8 +200,7 @@ File.imgUpload=  function (ele,options){
     background-color: #dedede;
     color: #333;
     text-align: center;
-    display: flex
-;
+    display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
@@ -279,11 +292,14 @@ File.imgUpload=  function (ele,options){
       }
     });
   */
+ win.File.chooser = function(options){
+     win.uploadFiles("*",options.callback,options.many||1);
+  };
   win.File.pickerImage = function(options){
-     win.uploadFiles("image",options.callback,1);
+     win.uploadFiles("image",options.callback,options.many||1);
   };
   win.File.pickerImages = function(options){
-     win.uploadFiles("images",options.callback,10);
+     win.uploadFiles("images",options.callback,options.many||10);
   };
   win.File.readURL =readURL;
 
@@ -291,6 +307,9 @@ File.imgUpload=  function (ele,options){
   win.uploadFiles = function(type,f,many){
     init();
     callback = f;
+    uploadinput.removeAttr('multiple');
+    uploadinput.removeAttr("accept");
+    uploadinput.removeAttr("capture");
     switch (type) {
       case "image":
            uploadinput.attr("accept","image/*").attr("capture","user");
@@ -308,10 +327,10 @@ File.imgUpload=  function (ele,options){
         uploadinput.attr("accept","audio/*,video/*").attr("capture","environment");
       break;
       default:
-       uploadinput.removeAttr("accept");
+        
       break;
     } 
-    uploadinput.removeAttr('multiple');
+    
     if(many>1){
       uploadinput.attr('multiple','multiple');
     }
@@ -332,6 +351,19 @@ File.imgUpload=  function (ele,options){
     //
     uploadFile({
       data:{file:file,name:name},
+      url : "api/upload/file/",
+      headers : {},
+      callback : function(r){
+          
+      },
+      onProgress: function(per){
+        per = Math.ceil(per*100);
+        console.log(per);     
+      }
+    });
+
+    uploadFile({
+      data:{base64:"",name:name},
       url : "api/upload/file/",
       headers : {},
       callback : function(r){
@@ -402,7 +434,7 @@ File.imgUpload=  function (ele,options){
     xhr.open('POST', url, true);
 
 
-    var headers = options.headers||{};
+    var headers = options&&options.headers?options.headers:{};
  
     //action on hook
     File.settings.onHeader(headers);
@@ -709,24 +741,55 @@ $(document).ready(function () {
           } 
         }
       });
-    }).on("click","[image-picker-name]",function(){
+    }).on("click","[image-picker-name]",function(ee){
+      console.log(ee);
+
        var me = this;
-       //  <img class="avatar" image-picker-size="75" image-picker-control=".name" image-picker-name="image" image-picker-target="image" src="" ><br/>
+       /*
+      <img class="avatar" image-picker-size="75" image-picker-name="image" image-picker-control=".image"  src="" >
+      <input type="hidden" name="image" id="image" class="image" />
+      //or
+      <img class="avatar" image-picker-size="75" image-picker-name="image"  src="" ><br/>
 
+        */
 
-       File.pickerImage({ 
+       File.chooser({ 
         callback:function(src,callback){
             var form = $(me).closest("form");
            if(form.length==0){
               form = $(me).closest("div");
            }
            var parent = $(me).closest("div");
-           var field = $(me).attr("image-picker-name");   
+           var field = $(me).attr("image-picker-name");
+
 
            var name = field;
+           var nodename = "INPUT";
+
            var control = $(me).attr("image-picker-control"); 
             if(control){
-                name = form.find(control).val().make_slug();
+                control = form.find(control);
+                nodename = control[0].nodeName;
+                if(nodename=="INPUT"){
+                  name = control.attr("name");
+                }else{
+                  name = control.attr("data-name");
+                }
+                name = name.make_slug();
+            }else{
+               //no exist 
+               parent.append(`<input type="hidden" name="${name}"  />`);
+
+               control = form.find("[name='"+name+"']");
+            }
+
+            var size = $(me).attr("image-picker-size");
+
+            if(!src.type.includes("image/")){
+              if(options.error){
+                options.error("Invalid Image");
+              }
+              return;
             }
 
             me.src=src.base64;
@@ -735,9 +798,17 @@ $(document).ready(function () {
 
             //
 
-            uploadFile({file:src,name:name},File.settings.upload,function(r){
+            uploadFile({file:src,name:name,size:size},File.settings.upload,function(r){
                 bar.remove();
-                form.find("."+field).val(r.url);
+                var vv = control?control:form.find("."+field);
+                nodename = vv[0].nodeName;
+
+                if(nodename=="INPUT"){
+                   vv.val(r.url);
+                }else{
+                  vv.css("background","no-repeat url("+r.url+")");
+                }
+                
             },{
                 onProgress: function(per){
                     per = Math.ceil(per*100);

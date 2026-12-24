@@ -23,6 +23,7 @@ function parse_money(price){
 function show_money_none(price,thousand,decimal){
   if(!thousand) thousand=",";
   if(decimal===undefined) decimal=0;
+   if(!price)return 0;
   price = price.toString();
   var a = parse_money(price);
   if(a.length<=3){

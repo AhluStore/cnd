@@ -157,7 +157,7 @@ $.fn.seeMore = function(options){
           }).join(""));
 
           me.activePage = page;
-          elepart.attr("data-p",page);
+          // elepart.attr("data-p",page);
           if(settings.slideChange){ 
             settings.slideChange.call(me,page,list);
           }  

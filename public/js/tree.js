@@ -51,7 +51,13 @@
 
         if(loaded==0){
           loaded=1;
-           $("body").append('<style type="text/css">.a-tree{position: relative;max-width: 400px;}.a-tree .refresh{position: absolute;right: 0;top: 0;}.tree-list{min-height: 200px;box-shadow: 0 0 0 1px #cecece;padding:8px;border-radius: 8px;}.a-tree>ul{padding-left: 0;}.a-tree ul{list-style: none;}.a-tree .refresh{position: absolute;right: 10px;top: -10px;z-index: 1;}<\/style>');
+           var str = `.a-tree{position: relative;max-width: 400px;}.a-tree .refresh{position: absolute;right: 0;top: 0;}.tree-list{min-height: 200px;box-shadow: 0 0 0 1px #cecece;padding:8px;border-radius: 8px;}.a-tree>ul{padding-left: 0;}.a-tree ul{list-style: none;}.a-tree .refresh{position: absolute;right: 10px;top: -10px;z-index: 1;}`;
+            var aa = $("#csscompile");
+            if(aa.length==0){ 
+               $("body").append(`<style>${str}</style>`);
+            }else{
+               aa.append(str);
+            } 
         }
 
         this.element = element;
@@ -89,8 +95,9 @@
           var parentUl = document.createElement('ul');
           parentUl.className = ulClassName;
           data.forEach(function(element){
+            element.hasChild=element.hasChild||(element.children&&element.children.length);
             var liElement = document.createElement('li');
-            liElement.setAttribute('data-hasChild', parseInt(element.hasChild)?true:false);
+            liElement.setAttribute('data-hasChild',element.hasChild);
             liElement.setAttribute('data-id', element.id);
             liElement.setAttribute('data-isLoaded', element.isLoaded?true:false);
             if (element.hasChild!=0) {
@@ -188,7 +195,10 @@ $.fn[pluginName] = function ( options ) {
   var tree = [],
     childrenOf = {};
   var item, id, parentId;
-
+  if(data.length<2){
+    data[CHILDREN_KEY]=[];
+    return data;
+  }
   for (var i = 0, length = data.length; i < length; i++) {
     item = data[i];
     id = item[ID_KEY];
@@ -198,8 +208,13 @@ $.fn[pluginName] = function ( options ) {
     // init its children
     item[CHILDREN_KEY] = childrenOf[id];
     if (parentId != 0) {
+      if(!childrenOf[parentId]){
+
+        childrenOf[parentId] = childrenOf[parentId] || [];
+        // tree.push(childrenOf[parentId]);
+      }
       // init its parent's children object
-      childrenOf[parentId] = childrenOf[parentId] || [];
+      
       // push it into its parent's children object
       childrenOf[parentId].push(item);
     } else {

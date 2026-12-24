@@ -246,9 +246,7 @@ new Blob([a],{type:"application/pdf"});q(a,x(c))})},title:"*",filename:"*",exten
 (function(c){"function"===typeof define&&define.amd?define(["jquery","datatables.net-bs","datatables.net-buttons"],function(a){return c(a,window,document)}):"object"===typeof exports?module.exports=function(a,b){a||(a=window);if(!b||!b.fn.dataTable)b=require("datatables.net-bs")(a,b).$;b.fn.dataTable.Buttons||require("datatables.net-buttons")(a,b);return c(b,a,a.document)}:c(jQuery,window,document)})(function(c){var a=c.fn.dataTable;c.extend(!0,a.Buttons.defaults,{dom:{container:{className:"dt-buttons btn-group"},
 button:{className:"btn btn-default"},collection:{tag:"ul",className:"dt-button-collection dropdown-menu",button:{tag:"li",className:"dt-button"},buttonLiner:{tag:"a",className:""}}}});a.ext.buttons.collection.text=function(a){return a.i18n("buttons.collection",'Collection <span class="caret"/>')};return a.Buttons});
 
-
-setTimeout(function(){
-    $.extend(true, $.fn.dataTable.defaults, {
+$.extend(true, $.fn.dataTable.defaults, {
            language: {
 
           "decimal":        "",
@@ -345,12 +343,56 @@ setTimeout(function(){
         orientation: 'landscape',
         exportOptions: {
           columns: ':visible' } }] }]
-    });
-},2000);
-
+});
+ 
 (function(){
+	var styles=`.dataTables_empty{    height: 150px;
+    border: 0;
+    background-color: #fefefe;
+    line-height: 150px;}table.dataTable{clear:both;margin-top:6px !important;margin-bottom:6px !important;max-width:none !important;border-collapse:separate !important}table.dataTable td,table.dataTable th{-webkit-box-sizing:content-box;-moz-box-sizing:content-box;box-sizing:content-box}table.dataTable td.dataTables_empty,table.dataTable th.dataTables_empty{text-align:center}table.dataTable.nowrap th,table.dataTable.nowrap td{white-space:nowrap}div.dataTables_wrapper div.dataTables_length label{font-weight:normal;text-align:left;white-space:nowrap}div.dataTables_wrapper div.dataTables_length select{width:75px;display:inline-block}div.dataTables_wrapper div.dataTables_filter{text-align:right}div.dataTables_wrapper div.dataTables_filter label{font-weight:normal;white-space:nowrap;text-align:left}div.dataTables_wrapper div.dataTables_filter input{margin-left:0.5em;display:inline-block;width:auto}div.dataTables_wrapper div.dataTables_info{padding-top:8px;white-space:nowrap}div.dataTables_wrapper div.dataTables_paginate{margin:0;white-space:nowrap;text-align:right}div.dataTables_wrapper div.dataTables_paginate ul.pagination{margin:2px 0;white-space:nowrap}div.dataTables_wrapper div.dataTables_processing{position:absolute;top:50%;left:50%;width:200px;margin-left:-100px;margin-top:-26px;text-align:center;padding:1em 0}table.dataTable thead>tr>th.sorting_asc,table.dataTable thead>tr>th.sorting_desc,table.dataTable thead>tr>th.sorting,table.dataTable thead>tr>td.sorting_asc,table.dataTable thead>tr>td.sorting_desc,table.dataTable thead>tr>td.sorting{padding-right:30px}table.dataTable thead>tr>th:active,table.dataTable thead>tr>td:active{outline:none}table.dataTable thead .sorting,table.dataTable thead .sorting_asc,table.dataTable thead .sorting_desc,table.dataTable thead .sorting_asc_disabled,table.dataTable thead .sorting_desc_disabled{cursor:pointer;position:relative}table.dataTable thead .sorting:after,table.dataTable thead .sorting_asc:after,table.dataTable thead .sorting_desc:after,table.dataTable thead .sorting_asc_disabled:after,table.dataTable thead .sorting_desc_disabled:after{position:absolute;bottom:8px;right:8px;display:block;font-family:'Glyphicons Halflings';opacity:0.5}table.dataTable thead .sorting:after{opacity:0.2;content:"\e150"}table.dataTable thead .sorting_asc:after{content:"\e155"}table.dataTable thead .sorting_desc:after{content:"\e156"}table.dataTable thead .sorting_asc_disabled:after,table.dataTable thead .sorting_desc_disabled:after{color:#eee}div.dataTables_scrollHead table.dataTable{margin-bottom:0 !important}div.dataTables_scrollBody table{border-top:none;margin-top:0 !important;margin-bottom:0 !important}div.dataTables_scrollBody table thead .sorting:after,div.dataTables_scrollBody table thead .sorting_asc:after,div.dataTables_scrollBody table thead .sorting_desc:after{display:none}div.dataTables_scrollBody table tbody tr:first-child th,div.dataTables_scrollBody table tbody tr:first-child td{border-top:none}div.dataTables_scrollFoot table{margin-top:0 !important;border-top:none}@media screen and (max-width: 767px){div.dataTables_wrapper div.dataTables_length,div.dataTables_wrapper div.dataTables_filter,div.dataTables_wrapper div.dataTables_info,div.dataTables_wrapper div.dataTables_paginate{text-align:center}}table.dataTable.table-condensed>thead>tr>th{padding-right:20px}table.dataTable.table-condensed .sorting:after,table.dataTable.table-condensed .sorting_asc:after,table.dataTable.table-condensed .sorting_desc:after{top:6px;right:6px}table.table-bordered.dataTable th,table.table-bordered.dataTable td{border-left-width:0}table.table-bordered.dataTable th:last-child,table.table-bordered.dataTable th:last-child,table.table-bordered.dataTable td:last-child,table.table-bordered.dataTable td:last-child{border-right-width:0}table.table-bordered.dataTable tbody th,table.table-bordered.dataTable tbody td{border-bottom-width:0}div.dataTables_scrollHead table.table-bordered{border-bottom-width:0}div.table-responsive>div.dataTables_wrapper>div.row{margin:0}div.table-responsive>div.dataTables_wrapper>div.row>div[class^="col-"]:first-child{padding-left:0}div.table-responsive>div.dataTables_wrapper>div.row>div[class^="col-"]:last-child{padding-right:0}
+	div.dt-button-info{position:fixed;top:50%;left:50%;width:400px;margin-top:-100px;margin-left:-200px;background-color:white;border:2px solid #111;box-shadow:3px 3px 8px rgba(0,0,0,0.3);border-radius:3px;text-align:center;z-index:21}div.dt-button-info h2{padding:0.5em;margin:0;font-weight:normal;border-bottom:1px solid #ddd;background-color:#f3f3f3}div.dt-button-info>div{padding:1em}ul.dt-button-collection.dropdown-menu{display:block;z-index:2002;-webkit-column-gap:8px;-moz-column-gap:8px;-ms-column-gap:8px;-o-column-gap:8px;column-gap:8px}ul.dt-button-collection.dropdown-menu.fixed{position:fixed;top:50%;left:50%;margin-left:-75px;border-radius:0}ul.dt-button-collection.dropdown-menu.fixed.two-column{margin-left:-150px}ul.dt-button-collection.dropdown-menu.fixed.three-column{margin-left:-225px}ul.dt-button-collection.dropdown-menu.fixed.four-column{margin-left:-300px}ul.dt-button-collection.dropdown-menu>*{-webkit-column-break-inside:avoid;break-inside:avoid}ul.dt-button-collection.dropdown-menu.two-column{width:300px;padding-bottom:1px;-webkit-column-count:2;-moz-column-count:2;-ms-column-count:2;-o-column-count:2;column-count:2}ul.dt-button-collection.dropdown-menu.three-column{width:450px;padding-bottom:1px;-webkit-column-count:3;-moz-column-count:3;-ms-column-count:3;-o-column-count:3;column-count:3}ul.dt-button-collection.dropdown-menu.four-column{width:600px;padding-bottom:1px;-webkit-column-count:4;-moz-column-count:4;-ms-column-count:4;-o-column-count:4;column-count:4}div.dt-button-background{position:fixed;top:0;left:0;width:100%;height:100%;z-index:2001}@media screen and (max-width: 767px){div.dt-buttons{float:none;width:100%;text-align:center;margin-bottom:0.5em}div.dt-buttons a.btn{float:none}}`;
     //https://codepen.io/RedJokingInn/pen/RpddaE
         var load = 0;
+        var list=[];
+        var readyloaded=0;
+        function ready(f){
+
+        	list.push(f);
+
+        	 if(load==0){
+                load=1;
+                var aa = $("#csscompile");
+			    if(aa.length==0){ 
+			        $("body").append(`<style>${styles}</style>`);
+			    }else{
+			        aa.append(styles);
+			    }
+             
+                loadJS("https://cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js",function(){
+                 
+                    list.map(function(v){
+                    	v();
+                    });
+                    list = [];
+                    readyloaded= 1;
+                });
+                loadJS("https://cdn.jsdelivr.net/gh/bpampuch/pdfmake@0.1.18/build/vfs_fonts.js",function(){});
+                loadJS("https://cdn.jsdelivr.net/gh/bpampuch/pdfmake@0.1.18/build/pdfmake.min.js",function(){});
+                
+               
+            }else if(readyloaded){
+               list.map(function(v){
+                	v();
+                });
+                list = [];
+            }
+            	
+        }
+
+
+        String.prototype.DataTable = function(otps){
+			return DataTable($(this.toString()),otps||{});
+		};
         window.DataTable= function (ele,options){
             if(ele&&ele.length==undefined){
                 ele  =$(ele);
@@ -358,55 +400,51 @@ setTimeout(function(){
             if(ele&&ele.destroy)ele.destroy();
 
             options = $.extend({
-              
-    "dom": "<'row'<'col-sm-2'B><'col-sm-6 tb-flex-row'lf><'col-sm-4'p<br/>i>>" + "<'row'<'col-sm-12'tr>>" + "<'row'<'col-sm-12'p<br/>i>>",
-    "paging": true,
-    "autoWidth": true,
-    "columnDefs": [{
-      "visible": false,
-      // "targets": hCols 
-     }], 
+			              
+			    "dom": "<'row'<'col-sm-2'B><'col-sm-6 tb-flex-row'lf><'col-sm-4'p<br/>i>>" + "<'row'<'col-sm-12'tr>>" + "<'row'<'col-sm-12'p<br/>i>>",
+			    "paging": true,
+			    "autoWidth": true,
+			    "columnDefs": [{
+			      "visible": false,
+			      // "targets": hCols 
+			     }], 
 
 
-    oLanguage: {
-      oPaginate: {
-        sNext: '<span class="pagination-default">&#x276f;</span>',
-        sPrevious: '<span class="pagination-default">&#x276e;</span>' } },
+			    oLanguage: {
+			      oPaginate: {
+			        sNext: '<span class="pagination-default">&#x276f;</span>',
+			        sPrevious: '<span class="pagination-default">&#x276e;</span>' } },
 
 
-    "initComplete": function (settings, json) {
-      var parent = $(ele).closest(".dataTables_wrapper");
-      // Adjust hidden columns counter text in button -->
-      var tb = $(ele);
-      tb.on('column-visibility.dt', function (e, settings, column, state) {
-        var visCols = parent.find('thead tr:first th').length;
-        //Below: The minus 2 because of the 2 extra buttons Show all and Restore
-        var tblCols = parent.find('.dt-button-collection li[aria-controls=example] a').length - 2;
-        parent.find('.buttons-colvis[aria-controls=example] span').html('Columns (' + visCols + ' of ' + tblCols + ')');
-        e.stopPropagation();
-      });
-    } },options,true);
-            if(load==0){
-                load=1;
+			    "initComplete": function (settings, json) {
+			      var parent = $(ele).closest(".dataTables_wrapper");
+			      // Adjust hidden columns counter text in button -->
+			      var tb = $(ele);
+			      tb.on('column-visibility.dt', function (e, settings, column, state) {
+			        var visCols = parent.find('thead tr:first th').length;
+			        //Below: The minus 2 because of the 2 extra buttons Show all and Restore
+			        var tblCols = parent.find('.dt-button-collection li[aria-controls=example] a').length - 2;
+			        parent.find('.buttons-colvis[aria-controls=example] span').html('Columns (' + visCols + ' of ' + tblCols + ')');
+			        e.stopPropagation();
+			      });
+			    } },options,true);
 
-             
-                loadJS("https://cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js",function(){
-                    if(ele)$(ele).DataTable(options);
-                });
-                loadJS("https://cdn.jsdelivr.net/gh/bpampuch/pdfmake@0.1.18/build/vfs_fonts.js",function(){});
-                loadJS("https://cdn.jsdelivr.net/gh/bpampuch/pdfmake@0.1.18/build/pdfmake.min.js",function(){});
-                
-               
-            }else{
-               if(ele)return $(ele).DataTable(options);
-            }
-            
+            return new Promise(function(a,b){
+            	ready(function(){
+	           		var tb= ele.DataTable(options);
+
+	           		a(tb);
+	            });
+            })
+           
         };
     })();
 
 
 
-
+String.prototype.MyDataTable = function(otps){
+	return MyDataTable($(this.toString()),otps||{});
+};
 window.MyDataTable=function (ele,otps){
 
    if(ele&&ele.length==undefined){
@@ -654,11 +692,9 @@ window.MyDataTable=function (ele,otps){
 
 
 
-      </table>`).find("table").DataTable(otps);
+      </table>`).find("table");
 
-
-
-     return {
+      var methods = {
 
        filter: function(){
 
@@ -677,6 +713,14 @@ window.MyDataTable=function (ele,otps){
        }
 
      };
+      return new Promise(function(a,b){
+      	 ready(function(){
+      	 	table.DataTable(otps);
 
+      	 	a(methods);
+      	 });
+      })
+
+      
   };
       

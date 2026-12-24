@@ -65,7 +65,7 @@
 
 	    </style>
 
-	        <div class="modal fade no modal-flex" style="z-index: 100000000;" id="uploadCrop" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
+	        <div class="modal fade load loaded no modal-flex" style="z-index: 100000000;" id="uploadCrop" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
 
 	    <div class="modal-dialog modal-lg" role="document">
 
@@ -140,13 +140,22 @@
 	    var image = document.getElementById("sample_image");
 
 
-
+        function getZindex(){
+            var x =0;
+        $("body>div").each(function() {
+            var y = $(this).css("z-index")*1;
+            if(x<y){
+                x= y;
+            }
+        });
+        return x;
+    }
 	   
 
 	    $modal.on('shown.bs.modal', function() {
 
 	        
-
+            $modal.css("z-index",getZindex()+1);
 
 
 	        cropper = new Cropper(image,setting);

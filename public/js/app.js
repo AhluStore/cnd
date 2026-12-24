@@ -148,12 +148,17 @@ setTimeout(function(){
 
 
     if(window.innerWidth<1050){
-
-
-        $("body").append(`<style>.googlecaptcha{left: 0!important;
+      var str = `.googlecaptcha{left: 0!important;
         top: 100px!important;
         width: 99%;
-        margin-left: 0.5%;}</style>`);
+        margin-left: 0.5%;}`;
+        var aa = $("#csscompile");
+      if(aa.length==0){ 
+         $("body").append(`<style>${str}</style>`);
+      }else{
+         aa.append(str);
+      }
+      
         var interval = setInterval(function() {
              
 

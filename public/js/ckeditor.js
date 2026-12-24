@@ -6,7 +6,7 @@
             if(typeof win.CKEDITOR!="object"){
                 if(loaded==0){
                     loaded=1;
-                    loadJS("https://faucet.donggiatri.com/js/ckeditor/ckeditor.js",function(){
+                    loadJS("https://faucet.donggiatri.click/js/ckeditor/ckeditor.js",function(){
 
                     });
                 }
@@ -36,7 +36,7 @@
                 // Remove the redundant buttons from toolbar groups defined above.
                 removeButtons: 'Underline,Strike,Subscript,Superscript,Anchor,Styles,Specialchar,PasteFromWord'
             },options,true) );
-        if(data)win.CKEDITOR.instances["html_print"].setData(data);
+        if(data&&win.CKEDITOR.instances[id])win.CKEDITOR.instances[id].setData(data);
 
         if(options&&options.callback){
             options.callback();

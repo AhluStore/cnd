@@ -6,7 +6,7 @@
         });
     };
 
-    win.isInViewport = (function() {
+    win.isInViewport =win.isInViewport|| (function() {
 
         $.fn.isInViewport = function(options) {
             return this.each(function() {
@@ -261,3 +261,107 @@ win.IconFromFile = function (file,f) {
 })(window);
 
 
+
+(function(win){
+    var key ="setbg";
+    function go(data){
+        if(data.length)
+        data.map(function(el){
+            var url = el.data(key);
+            el.removeAttr("data-"+key);
+            if(el[0].nodeName=="IMG"){
+              el.attr("src",url);
+            }else if(el[0].nodeName=="IFRAME"){
+              el.attr("src",url);
+            }else if(el[0].nodeName=="VIDEO"){
+              el.attr("src",url);
+            }else if(el[0].nodeName=="AUDIO"){
+              el.attr("src",url);
+            }else{
+              el.css("background-image","url('"+url+"')");
+            }
+            
+        });
+    }
+    var isInViewport = function(me,parent) {
+        var elementTop = me.offset().top;
+        var elementBottom = elementTop + me.outerHeight();
+
+        var viewportTop = parent.scrollTop();
+        var viewportBottom = viewportTop + parent.height();
+
+        return elementBottom > viewportTop && elementTop < viewportBottom;
+    };
+
+    window.fastimage = window.fastimage||{};
+
+    
+    win.fastimage.watch = function(content,f){
+        if(content.css("overflow-y")=="auto"){
+
+
+            // console.log(1234243);
+
+            
+
+            var addition_constant = 0;
+            
+            var mmm = [];
+            content.on('touchmove', function(e){
+                var el = e.currentTarget;
+                var parent = $(el);
+              var addition =  Math.ceil(el.scrollTop) + el.offsetHeight;
+
+              var scrollHeight = (el.scrollHeight - 1);
+              if ( addition_constant < addition) {
+              // if (addition > scrollHeight && addition_constant < addition) {
+
+                addition_constant = addition;
+
+               $(el).find('[data-'+key+']').each(function(){
+                  if(isInViewport($(this),parent)){
+                    mmm.push($(this));
+                  }
+                  
+               });
+                
+              }
+            }).on('touchend', function(e){
+                go(mmm);
+                mmm=[];
+            }); 
+            function ascroll(e){
+              
+              var el = e.currentTarget;
+              var addition =  Math.ceil(el.scrollTop) + el.offsetHeight;
+
+              var scrollHeight = (el.scrollHeight - 1);
+              if (addition_constant < addition) {
+              // if (addition > scrollHeight && average_ratingddition_constant < addition) {
+
+                addition_constant = addition;
+                var mmmm=[];
+                $(el).find('[data-'+key+']').each(function(){
+                   mmmm.push($(this));
+                });
+                go(mmmm);
+              }
+     
+            }
+            content.on('scroll', function(e){
+                ascroll.apply(this,arguments);
+            });
+
+            var aa = content[0];
+            aa.currentTarget= content[0];
+            ascroll(aa);
+
+        }
+    };
+
+    /*
+     fastimage.watch($(".page-content"));
+     <div class="bg" style="width:125px;height:75px" data-setbg=""></div>
+     */
+
+})(window);

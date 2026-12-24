@@ -33,3 +33,21 @@
     return i;
   }
 })();
+
+(function(){
+  String.prototype.datepicker = function(options) {
+    var s = this.toString();
+    s = $(s);
+    if($.fn.datepicker){
+      return s.datepicker(options);
+    }
+    loadCSS("https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/css/bootstrap-datepicker.standalone.min.css",function(){});
+    loadJS("https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/js/bootstrap-datepicker.min.js",function(){
+      loadJS("https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/locales/bootstrap-datepicker.nl.min.js",function(){
+        s.datepicker(options);
+      });
+    });
+
+    return s;
+  };
+})();

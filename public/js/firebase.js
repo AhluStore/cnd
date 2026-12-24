@@ -413,16 +413,32 @@ win.setupFirebase  =function(options){
             createChanel:function(name){
                 if(allchanels[name]) return allchanels[name];
                 var nn = this.io.child(name);
+                var loaded =0;
+
                 allchanels[name] = {
                   io:nn,
                   message : function(f){
                     this.io.limitToLast(1).on("child_added", function (snap) {
+                        if(loaded==0){
+                        
+                           
+                            return;
+                        }
                         var msg = snap.val();
                         // if(msg._ref==name){
                             if(f)f.call(snap,msg);
                         // }
                         
                     });
+                    // this.io.on("error",function(ee){
+                    //     throw new Error(ee);
+                    // });
+                    // this.io.on("connect",function(ee){
+                    //      alert(123);
+                    // });
+                     setTimeout(function(){
+                            loaded=1;
+                        },3000);
                     return this;
                   }, 
                   send : function(data){
@@ -446,14 +462,27 @@ win.setupFirebase  =function(options){
 
         var a_notify= a.child("notify");
 
+        var loaded =0;
         methods.notification = {
             message : function(f){
                  
+                
+
+                
+
                 a_notify.limitToLast(1).on("child_added", function (snap) {
+                    if(loaded==0){
+                        
+                       
+                        return;
+                    }
+
                     var msg = snap.val(); 
-                    if(f)f.call(snap,msg); 
-                    
+                        if(f)f.call(snap,msg); 
                 });
+                 setTimeout(function(){
+                            loaded=1;
+                        },3000);
                 return this;
             },
             send : function(data){

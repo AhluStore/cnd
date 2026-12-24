@@ -1,4 +1,5 @@
-function secondsToTime(e){
+(function(win){
+  function secondsToTime(e){
     e = e/1000;
     const h = Math.floor(e / 3600).toString().padStart(2,'0'),
           m = Math.floor(e % 3600 / 60).toString().padStart(2,'0'),
@@ -47,16 +48,34 @@ function time_in_range(lasttime,morning,tonight){
   return allowed;
 }
 
+
+
+  var loaded = 0;
+  function init(){
+    if(loaded==0){
+        loaded =1;
+   
+      var str = `.base-timer {position: relative;width: 250px;height: 250px;margin: auto;}.base-timer__svg {transform: scaleX(-1);}.base-timer__circle {fill: none;stroke: none;}.base-timer__path-elapsed {stroke-width: 6px;stroke: #efefef;}.base-timer__path-remaining {stroke-width: 4px;stroke-linecap: round;transform: rotate(90deg);transform-origin: center;transition: 1s linear all;fill-rule: nonzero;stroke: currentColor;}.base-timer__path-remaining.green {color: #39b37d;}.base-timer__path-remaining.orange {color: orange;}.base-timer__path-remaining.red {color: red;}.base-timer__label {position: absolute;width: 250px;height: 250px;top: 0;display: flex;align-items: center;justify-content: center;font-size: 30px;font-weight: 600;letter-spacing: 0.3px;}`;
+      var aa = $("#csscompile");
+      if(aa.length==0){ 
+         $("body").append(`<style>${str}</style>`);
+      }else{
+         aa.append(str);
+      }
+      
+    }
+  }
+
+
 // var date = "2023-11-16 08:12:34";
 // var now_date = new Date();
 // 2023-11-16 07:00:00 - 2023-11-16 19:00:00 : every day
 // time_in_range(date,now_date.setHours(7,0,0),now_date.setHours(19,0,0));
 
 $.fn.counter = function(options){
-  $(document).ready(function(){
-    $('body').append('<style>.base-timer {position: relative;width: 250px;height: 250px;margin: auto;}.base-timer__svg {transform: scaleX(-1);}.base-timer__circle {fill: none;stroke: none;}.base-timer__path-elapsed {stroke-width: 6px;stroke: #efefef;}.base-timer__path-remaining {stroke-width: 4px;stroke-linecap: round;transform: rotate(90deg);transform-origin: center;transition: 1s linear all;fill-rule: nonzero;stroke: currentColor;}.base-timer__path-remaining.green {color: #39b37d;}.base-timer__path-remaining.orange {color: orange;}.base-timer__path-remaining.red {color: red;}.base-timer__label {position: absolute;width: 250px;height: 250px;top: 0;display: flex;align-items: center;justify-content: center;font-size: 30px;font-weight: 600;letter-spacing: 0.3px;}</style>');
-  });
+   
   return this.each(function(){
+    init();
 
       const ele = $(this);
       const settings = $.extend({minute:60},ele.data(),options,true);
@@ -167,4 +186,5 @@ $.fn.counter = function(options){
         remainingele.attr("stroke-dasharray", circleDasharray);
       }
   });
-} 
+};
+})(window);

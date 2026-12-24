@@ -14,10 +14,7 @@
 			if(!str){
 				//check debug
 				if(document.location.href.includes("localhost")){
-					me.attr("style",me.attr("style")+`;display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: #ccc;`);
+					me.addClass("shortcodenotfound").attr("style",me.attr("style"));
 					str=`<div>Shortcode ${name} not found</div>`;
 				}
 				
@@ -29,6 +26,33 @@
 	function init(){
 		if(loaded==0){
 			loaded =1;
+			 var str=`
+			 .shortcodenotfound{
+			 		display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ccc;
+			 }
+			 [data-shortcode]{}
+			 .empty[data-shortcode]{
+			 	height:200px;
+			 	position:relative;
+			 	top:0
+			 }
+			 .empty[data-shortcode]:before{
+			 	height:100%;
+			 	width:100%;
+			 	position:absolute;
+			 	top:0
+			 }
+     			 `;
+            var aa = $("#csscompile");
+            if(aa.length==0){
+             
+               $("body").append(`<style>${str}</style>`);
+            }else{
+               aa.append(str);
+            }
 			$(document).on("shown.bs.modal",".modal",function(e){ 
 				var page = $(e.currentTarget);
 				run(page,page);
@@ -59,9 +83,15 @@
 			delete shortcode[name];
 			return this;
 		},
-		try : function(){
-			 
-			run($(".page.page-current"));
+		run : function(s){
+			var a = $("<div />").html(s);
+			run(a);
+			return a.html();
+		},
+		try : function(a){
+			var a =a||$(".page.page-current");
+			if(a.length)run(a);
+			return this;
 		}
 	};
 })(window);

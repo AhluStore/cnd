@@ -41,7 +41,8 @@ if("undefined"==typeof jQuery)throw new Error("Bootstrap's JavaScript requires j
 this.activeTarget=b,this.clear();var c=this.selector+'[data-target="'+b+'"],'+this.selector+'[href="'+b+'"]',d=a(c).parents("li").addClass("active");d.parent(".dropdown-menu").length&&(d=d.closest("li.dropdown").addClass("active")),d.trigger("activate.bs.scrollspy")},b.prototype.clear=function(){a(this.selector).parentsUntil(this.options.target,".active").removeClass("active")};var d=a.fn.scrollspy;a.fn.scrollspy=c,a.fn.scrollspy.Constructor=b,a.fn.scrollspy.noConflict=function(){return a.fn.scrollspy=d,this},a(window).on("load.bs.scrollspy.data-api",function(){a('[data-spy="scroll"]').each(function(){var b=a(this);c.call(b,b.data())})})}(jQuery),+function(a){"use strict";function b(b){return this.each(function(){var d=a(this),e=d.data("bs.tab");e||d.data("bs.tab",e=new c(this)),"string"==typeof b&&e[b]()})}var c=function(b){this.element=a(b)};c.VERSION="3.3.7",c.TRANSITION_DURATION=150,c.prototype.show=function(){var b=this.element,c=b.closest("ul:not(.dropdown-menu)"),d=b.data("target");if(d||(d=b.attr("href"),d=d&&d.replace(/.*(?=#[^\s]*$)/,"")),!b.parent("li").hasClass("active")){var e=c.find(".active:last a"),f=a.Event("hide.bs.tab",{relatedTarget:b[0]}),g=a.Event("show.bs.tab",{relatedTarget:e[0]});if(e.trigger(f),b.trigger(g),!g.isDefaultPrevented()&&!f.isDefaultPrevented()){var h=a(d);this.activate(b.closest("li"),c),this.activate(h,h.parent(),function(){e.trigger({type:"hidden.bs.tab",relatedTarget:b[0]}),b.trigger({type:"shown.bs.tab",relatedTarget:e[0]})})}}},c.prototype.activate=function(b,d,e){function f(){g.removeClass("active").find("> .dropdown-menu > .active").removeClass("active").end().find('[data-toggle="tab"]').attr("aria-expanded",!1),b.addClass("active").find('[data-toggle="tab"]').attr("aria-expanded",!0),h?(b[0].offsetWidth,b.addClass("in")):b.removeClass("fade"),b.parent(".dropdown-menu").length&&b.closest("li.dropdown").addClass("active").end().find('[data-toggle="tab"]').attr("aria-expanded",!0),e&&e()}var g=d.find("> .active"),h=e&&a.support.transition&&(g.length&&g.hasClass("fade")||!!d.find("> .fade").length);g.length&&h?g.one("bsTransitionEnd",f).emulateTransitionEnd(c.TRANSITION_DURATION):f(),g.removeClass("in")};var d=a.fn.tab;a.fn.tab=b,a.fn.tab.Constructor=c,a.fn.tab.noConflict=function(){return a.fn.tab=d,this};var e=function(c){c.preventDefault(),b.call(a(this),"show")};a(document).on("click.bs.tab.data-api",'[data-toggle="tab"]',e).on("click.bs.tab.data-api",'[data-toggle="pill"]',e)}(jQuery),+function(a){"use strict";function b(b){return this.each(function(){var d=a(this),e=d.data("bs.affix"),f="object"==typeof b&&b;e||d.data("bs.affix",e=new c(this,f)),"string"==typeof b&&e[b]()})}var c=function(b,d){this.options=a.extend({},c.DEFAULTS,d),this.$target=a(this.options.target).on("scroll.bs.affix.data-api",a.proxy(this.checkPosition,this)).on("click.bs.affix.data-api",a.proxy(this.checkPositionWithEventLoop,this)),this.$element=a(b),this.affixed=null,this.unpin=null,this.pinnedOffset=null,this.checkPosition()};c.VERSION="3.3.7",c.RESET="affix affix-top affix-bottom",c.DEFAULTS={offset:0,target:window},c.prototype.getState=function(a,b,c,d){var e=this.$target.scrollTop(),f=this.$element.offset(),g=this.$target.height();if(null!=c&&"top"==this.affixed)return e<c&&"top";if("bottom"==this.affixed)return null!=c?!(e+this.unpin<=f.top)&&"bottom":!(e+g<=a-d)&&"bottom";var h=null==this.affixed,i=h?e:f.top,j=h?g:b;return null!=c&&e<=c?"top":null!=d&&i+j>=a-d&&"bottom"},c.prototype.getPinnedOffset=function(){if(this.pinnedOffset)return this.pinnedOffset;this.$element.removeClass(c.RESET).addClass("affix");var a=this.$target.scrollTop(),b=this.$element.offset();return this.pinnedOffset=b.top-a},c.prototype.checkPositionWithEventLoop=function(){setTimeout(a.proxy(this.checkPosition,this),1)},c.prototype.checkPosition=function(){if(this.$element.is(":visible")){var b=this.$element.height(),d=this.options.offset,e=d.top,f=d.bottom,g=Math.max(a(document).height(),a(document.body).height());"object"!=typeof d&&(f=e=d),"function"==typeof e&&(e=d.top(this.$element)),"function"==typeof f&&(f=d.bottom(this.$element));var h=this.getState(g,b,e,f);if(this.affixed!=h){null!=this.unpin&&this.$element.css("top","");var i="affix"+(h?"-"+h:""),j=a.Event(i+".bs.affix");if(this.$element.trigger(j),j.isDefaultPrevented())return;this.affixed=h,this.unpin="bottom"==h?this.getPinnedOffset():null,this.$element.removeClass(c.RESET).addClass(i).trigger(i.replace("affix","affixed")+".bs.affix")}"bottom"==h&&this.$element.offset({top:g-b-f})}};var d=a.fn.affix;a.fn.affix=b,a.fn.affix.Constructor=c,a.fn.affix.noConflict=function(){return a.fn.affix=d,this},a(window).on("load",function(){a('[data-spy="affix"]').each(function(){var c=a(this),d=c.data();d.offset=d.offset||{},null!=d.offsetBottom&&(d.offset.bottom=d.offsetBottom),null!=d.offsetTop&&(d.offset.top=d.offsetTop),b.call(c,d)})})}(jQuery);
 !function(t,e){"use strict";"function"==typeof define&&define.amd?define(["jquery"],e):"object"==typeof exports?module.exports=e(require("jquery")):t.bootbox=e(t.jQuery)}(this,function e(c,p){"use strict";var r,n,i,l;Object.keys||(Object.keys=(r=Object.prototype.hasOwnProperty,n=!{toString:null}.propertyIsEnumerable("toString"),l=(i=["toString","toLocaleString","valueOf","hasOwnProperty","isPrototypeOf","propertyIsEnumerable","constructor"]).length,function(t){if("function"!=typeof t&&("object"!=typeof t||null===t))throw new TypeError("Object.keys called on non-object");var e,o,a=[];for(e in t)r.call(t,e)&&a.push(e);if(n)for(o=0;o<l;o++)r.call(t,i[o])&&a.push(i[o]);return a}));var u={};u.VERSION="5.5.2";var s={en:{OK:"OK",CANCEL:"Cancel",CONFIRM:"OK"}},d={dialog:'<div class="bootbox modal" tabindex="-1" role="dialog" aria-hidden="true"><div class="modal-dialog"><div class="modal-content"><div class="modal-body"><div class="bootbox-body"></div></div></div></div></div>',header:'<div class="modal-header"><h5 class="modal-title"></h5></div>',footer:'<div class="modal-footer"></div>',closeButton:'<button type="button" class="bootbox-close-button close" aria-hidden="true">&times;</button>',form:'<form class="bootbox-form"></form>',button:'<button type="button" class="btn"></button>',option:"<option></option>",promptMessage:'<div class="bootbox-prompt-message"></div>',inputs:{text:'<input class="bootbox-input bootbox-input-text form-control" autocomplete="off" type="text" />',textarea:'<textarea class="bootbox-input bootbox-input-textarea form-control"></textarea>',email:'<input class="bootbox-input bootbox-input-email form-control" autocomplete="off" type="email" />',select:'<select class="bootbox-input bootbox-input-select form-control"></select>',checkbox:'<div class="form-check checkbox"><label class="form-check-label"><input class="form-check-input bootbox-input bootbox-input-checkbox" type="checkbox" /></label></div>',radio:'<div class="form-check radio"><label class="form-check-label"><input class="form-check-input bootbox-input bootbox-input-radio" type="radio" name="bootbox-radio" /></label></div>',date:'<input class="bootbox-input bootbox-input-date form-control" autocomplete="off" type="date" />',time:'<input class="bootbox-input bootbox-input-time form-control" autocomplete="off" type="time" />',number:'<input class="bootbox-input bootbox-input-number form-control" autocomplete="off" type="number" />',password:'<input class="bootbox-input bootbox-input-password form-control" autocomplete="off" type="password" />',range:'<input class="bootbox-input bootbox-input-range form-control-range" autocomplete="off" type="range" />'}},b={locale:"en",backdrop:"static",animate:!0,className:null,closeButton:!0,show:!0,container:"body",value:"",inputType:"text",swapButtonOrder:!1,centerVertical:!1,multiple:!1,scrollable:!1,reusable:!1};function f(t,e,o){return c.extend(!0,{},t,function(t,e){var o=t.length,a={};if(o<1||2<o)throw new Error("Invalid argument length");return 2===o||"string"==typeof t[0]?(a[e[0]]=t[0],a[e[1]]=t[1]):a=t[0],a}(e,o))}function m(t,e,o,a){a&&a[0]&&(i=a[0].locale||b.locale,(a[0].swapButtonOrder||b.swapButtonOrder)&&(e=e.reverse()));var r,n,i={className:"bootbox-"+t,buttons:function(t,e){for(var o={},a=0,r=t.length;a<r;a++){var n=t[a],i=n.toLowerCase(),n=n.toUpperCase();o[i]={label:function(t,e){e=s[e];return(e||s.en)[t]}(n,e)}}return o}(e,i)};return o=f(i,a,o),n={},w(r=e,function(t,e){n[e]=!0}),w(o.buttons,function(t){if(n[t]===p)throw new Error('button key "'+t+'" is not allowed (options are '+r.join(" ")+")")}),o}function h(t){return Object.keys(t).length}function w(t,o){var a=0;c.each(t,function(t,e){o(t,e,a++)})}function g(t){t.data.dialog.find(".bootbox-accept").first().trigger("focus")}function v(t){t.target===t.data.dialog[0]&&t.data.dialog.remove()}function y(t){t.target===t.data.dialog[0]&&(t.data.dialog.off("escape.close.bb"),t.data.dialog.off("click"))}function x(t,e,o){t.stopPropagation(),t.preventDefault(),c.isFunction(o)&&!1===o.call(e,t)||e.modal("hide")}function k(t){return/([01][0-9]|2[0-3]):[0-5][0-9]?:[0-5][0-9]/.test(t)}function E(t){return/(\d{4})-(\d{2})-(\d{2})/.test(t)}return u.locales=function(t){return t?s[t]:s},u.addLocale=function(t,o){return c.each(["OK","CANCEL","CONFIRM"],function(t,e){if(!o[e])throw new Error('Please supply a translation for "'+e+'"')}),s[t]={OK:o.OK,CANCEL:o.CANCEL,CONFIRM:o.CONFIRM},u},u.removeLocale=function(t){if("en"===t)throw new Error('"en" is used as the default and fallback locale and cannot be removed.');return delete s[t],u},u.setLocale=function(t){return u.setDefaults("locale",t)},u.setDefaults=function(){var t={};return 2===arguments.length?t[arguments[0]]=arguments[1]:t=arguments[0],c.extend(b,t),u},u.hideAll=function(){return c(".bootbox").modal("hide"),u},u.init=function(t){return e(t||c)},u.dialog=function(t){if(c.fn.modal===p)throw new Error('"$.fn.modal" is not defined; please double check you have included the Bootstrap JavaScript library. See https://getbootstrap.com/docs/4.4/getting-started/javascript/ for more details.');t=function(a){var r,n;if("object"!=typeof a)throw new Error("Please supply an object of options");if(!a.message)throw new Error('"message" option must not be null or an empty string.');(a=c.extend({},b,a)).backdrop?a.backdrop="string"!=typeof a.backdrop||"static"!==a.backdrop.toLowerCase()||"static":a.backdrop=!1!==a.backdrop&&0!==a.backdrop&&"static";a.buttons||(a.buttons={});return r=a.buttons,n=h(r),w(r,function(t,e,o){if(c.isFunction(e)&&(e=r[t]={callback:e}),"object"!==c.type(e))throw new Error('button with key "'+t+'" must be an object');e.label||(e.label=t),e.className||(t=!1,t=a.swapButtonOrder?0===o:o===n-1,e.className=n<=2&&t?"btn-primary":"btn-secondary btn-default")}),a}(t),c.fn.modal.Constructor.VERSION?(t.fullBootstrapVersion=c.fn.modal.Constructor.VERSION,i=t.fullBootstrapVersion.indexOf("."),t.bootstrap=t.fullBootstrapVersion.substring(0,i)):(t.bootstrap="2",t.fullBootstrapVersion="2.3.2",console.warn("Bootbox will *mostly* work with Bootstrap 2, but we do not officially support it. Please upgrade, if possible."));var o=c(d.dialog),e=o.find(".modal-dialog"),a=o.find(".modal-body"),r=c(d.header),n=c(d.footer),i=t.buttons,l={onEscape:t.onEscape};if(a.find(".bootbox-body").html(t.message),0<h(t.buttons)&&(w(i,function(t,e){var o=c(d.button);switch(o.data("bb-handler",t),o.addClass(e.className),t){case"ok":case"confirm":o.addClass("bootbox-accept");break;case"cancel":o.addClass("bootbox-cancel")}o.html(e.label),n.append(o),l[t]=e.callback}),a.after(n)),!0===t.animate&&o.addClass("fade"),t.className&&o.addClass(t.className),t.size)switch(t.fullBootstrapVersion.substring(0,3)<"3.1"&&console.warn('"size" requires Bootstrap 3.1.0 or higher. You appear to be using '+t.fullBootstrapVersion+". Please upgrade to use this option."),t.size){case"small":case"sm":e.addClass("modal-sm");break;case"large":case"lg":e.addClass("modal-lg");break;case"extra-large":case"xl":e.addClass("modal-xl"),t.fullBootstrapVersion.substring(0,3)<"4.2"&&console.warn('Using size "xl"/"extra-large" requires Bootstrap 4.2.0 or higher. You appear to be using '+t.fullBootstrapVersion+". Please upgrade to use this option.")}if(t.scrollable&&(e.addClass("modal-dialog-scrollable"),t.fullBootstrapVersion.substring(0,3)<"4.3"&&console.warn('Using "scrollable" requires Bootstrap 4.3.0 or higher. You appear to be using '+t.fullBootstrapVersion+". Please upgrade to use this option.")),t.title&&(a.before(r),o.find(".modal-title").html(t.title)),t.closeButton&&(r=c(d.closeButton),t.title?3<t.bootstrap?o.find(".modal-header").append(r):o.find(".modal-header").prepend(r):r.prependTo(a)),t.centerVertical&&(e.addClass("modal-dialog-centered"),t.fullBootstrapVersion<"4.0.0"&&console.warn('"centerVertical" requires Bootstrap 4.0.0-beta.3 or higher. You appear to be using '+t.fullBootstrapVersion+". Please upgrade to use this option.")),t.reusable||o.one("hide.bs.modal",{dialog:o},y),t.onHide){if(!c.isFunction(t.onHide))throw new Error('Argument supplied to "onHide" must be a function');o.on("hide.bs.modal",t.onHide)}if(t.reusable||o.one("hidden.bs.modal",{dialog:o},v),t.onHidden){if(!c.isFunction(t.onHidden))throw new Error('Argument supplied to "onHidden" must be a function');o.on("hidden.bs.modal",t.onHidden)}if(t.onShow){if(!c.isFunction(t.onShow))throw new Error('Argument supplied to "onShow" must be a function');o.on("show.bs.modal",t.onShow)}if(o.one("shown.bs.modal",{dialog:o},g),t.onShown){if(!c.isFunction(t.onShown))throw new Error('Argument supplied to "onShown" must be a function');o.on("shown.bs.modal",t.onShown)}return!0===t.backdrop&&o.on("click.dismiss.bs.modal",function(t){o.children(".modal-backdrop").length&&(t.currentTarget=o.children(".modal-backdrop").get(0)),t.target===t.currentTarget&&o.trigger("escape.close.bb")}),o.on("escape.close.bb",function(t){l.onEscape&&x(t,o,l.onEscape)}),o.on("click",".modal-footer button:not(.disabled)",function(t){var e=c(this).data("bb-handler");e!==p&&x(t,o,l[e])}),o.on("click",".bootbox-close-button",function(t){x(t,o,l.onEscape)}),o.on("keyup",function(t){27===t.which&&o.trigger("escape.close.bb")}),c(t.container).append(o),o.modal({backdrop:t.backdrop,keyboard:!1,show:!1}),t.show&&o.modal("show"),o},u.alert=function(){var t=m("alert",["ok"],["message","callback"],arguments);if(t.callback&&!c.isFunction(t.callback))throw new Error('alert requires the "callback" property to be a function when provided');return t.buttons.ok.callback=t.onEscape=function(){return!c.isFunction(t.callback)||t.callback.call(this)},u.dialog(t)},u.confirm=function(){var t=m("confirm",["cancel","confirm"],["message","callback"],arguments);if(!c.isFunction(t.callback))throw new Error("confirm requires a callback");return t.buttons.cancel.callback=t.onEscape=function(){return t.callback.call(this,!1)},t.buttons.confirm.callback=function(){return t.callback.call(this,!0)},u.dialog(t)},u.prompt=function(){var e,r,t,o=c(d.form),n=m("prompt",["cancel","confirm"],["title","callback"],arguments);if(n.value||(n.value=b.value),n.inputType||(n.inputType=b.inputType),t=(n.show===p?b:n).show,n.show=!1,n.buttons.cancel.callback=n.onEscape=function(){return n.callback.call(this,null)},n.buttons.confirm.callback=function(){var t;if("checkbox"===n.inputType)t=r.find("input:checked").map(function(){return c(this).val()}).get();else if("radio"===n.inputType)t=r.find("input:checked").val();else{if(r[0].checkValidity&&!r[0].checkValidity())return!1;t="select"===n.inputType&&!0===n.multiple?r.find("option:selected").map(function(){return c(this).val()}).get():r.val()}return n.callback.call(this,t)},!n.title)throw new Error("prompt requires a title");if(!c.isFunction(n.callback))throw new Error("prompt requires a callback");if(!d.inputs[n.inputType])throw new Error("Invalid prompt type");switch(r=c(d.inputs[n.inputType]),n.inputType){case"text":case"textarea":case"email":case"password":r.val(n.value),n.placeholder&&r.attr("placeholder",n.placeholder),n.pattern&&r.attr("pattern",n.pattern),n.maxlength&&r.attr("maxlength",n.maxlength),n.required&&r.prop({required:!0}),n.rows&&!isNaN(parseInt(n.rows))&&"textarea"===n.inputType&&r.attr({rows:n.rows});break;case"date":case"time":case"number":case"range":if(r.val(n.value),n.placeholder&&r.attr("placeholder",n.placeholder),n.pattern&&r.attr("pattern",n.pattern),n.required&&r.prop({required:!0}),"date"!==n.inputType&&n.step){if(!("any"===n.step||!isNaN(n.step)&&0<parseFloat(n.step)))throw new Error('"step" must be a valid positive number or the value "any". See https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#attr-step for more information.');r.attr("step",n.step)}!function(t,e,o){var a=!1,r=!0,n=!0;if("date"===t)e===p||(r=E(e))?o===p||(n=E(o))||console.warn('Browsers which natively support the "date" input type expect date values to be of the form "YYYY-MM-DD" (see ISO-8601 https://www.iso.org/iso-8601-date-and-time-format.html). Bootbox does not enforce this rule, but your max value may not be enforced by this browser.'):console.warn('Browsers which natively support the "date" input type expect date values to be of the form "YYYY-MM-DD" (see ISO-8601 https://www.iso.org/iso-8601-date-and-time-format.html). Bootbox does not enforce this rule, but your min value may not be enforced by this browser.');else if("time"===t){if(e!==p&&!(r=k(e)))throw new Error('"min" is not a valid time. See https://www.w3.org/TR/2012/WD-html-markup-20120315/datatypes.html#form.data.time for more information.');if(o!==p&&!(n=k(o)))throw new Error('"max" is not a valid time. See https://www.w3.org/TR/2012/WD-html-markup-20120315/datatypes.html#form.data.time for more information.')}else{if(e!==p&&isNaN(e))throw r=!1,new Error('"min" must be a valid number. See https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#attr-min for more information.');if(o!==p&&isNaN(o))throw n=!1,new Error('"max" must be a valid number. See https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#attr-max for more information.')}if(r&&n){if(o<=e)throw new Error('"max" must be greater than "min". See https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#attr-max for more information.');a=!0}return a}(n.inputType,n.min,n.max)||(n.min!==p&&r.attr("min",n.min),n.max!==p&&r.attr("max",n.max));break;case"select":var i={},a=n.inputOptions||[];if(!c.isArray(a))throw new Error("Please pass an array of input options");if(!a.length)throw new Error('prompt with "inputType" set to "select" requires at least one option');n.placeholder&&r.attr("placeholder",n.placeholder),n.required&&r.prop({required:!0}),n.multiple&&r.prop({multiple:!0}),w(a,function(t,e){var o=r;if(e.value===p||e.text===p)throw new Error('each option needs a "value" property and a "text" property');e.group&&(i[e.group]||(i[e.group]=c("<optgroup />").attr("label",e.group)),o=i[e.group]);var a=c(d.option);a.attr("value",e.value).text(e.text),o.append(a)}),w(i,function(t,e){r.append(e)}),r.val(n.value);break;case"checkbox":var l=c.isArray(n.value)?n.value:[n.value];if(!(a=n.inputOptions||[]).length)throw new Error('prompt with "inputType" set to "checkbox" requires at least one option');r=c('<div class="bootbox-checkbox-list"></div>'),w(a,function(t,o){if(o.value===p||o.text===p)throw new Error('each option needs a "value" property and a "text" property');var a=c(d.inputs[n.inputType]);a.find("input").attr("value",o.value),a.find("label").append("\n"+o.text),w(l,function(t,e){e===o.value&&a.find("input").prop("checked",!0)}),r.append(a)});break;case"radio":if(n.value!==p&&c.isArray(n.value))throw new Error('prompt with "inputType" set to "radio" requires a single, non-array value for "value"');if(!(a=n.inputOptions||[]).length)throw new Error('prompt with "inputType" set to "radio" requires at least one option');r=c('<div class="bootbox-radiobutton-list"></div>');var s=!0;w(a,function(t,e){if(e.value===p||e.text===p)throw new Error('each option needs a "value" property and a "text" property');var o=c(d.inputs[n.inputType]);o.find("input").attr("value",e.value),o.find("label").append("\n"+e.text),n.value!==p&&e.value===n.value&&(o.find("input").prop("checked",!0),s=!1),r.append(o)}),s&&r.find('input[type="radio"]').first().prop("checked",!0)}return o.append(r),o.on("submit",function(t){t.preventDefault(),t.stopPropagation(),e.find(".bootbox-accept").trigger("click")}),""!==c.trim(n.message)&&(a=c(d.promptMessage).html(n.message),o.prepend(a)),n.message=o,(e=u.dialog(n)).off("shown.bs.modal",g),e.on("shown.bs.modal",function(){r.focus()}),!0===t&&e.modal("show"),e},u});
 
-
+//UIBLOCK
+(function(){"use strict";function setup($){$.fn._fadeIn=$.fn.fadeIn;var noOp=$.noop||function(){};var msie=/MSIE/.test(navigator.userAgent);var ie6=/MSIE 6.0/.test(navigator.userAgent)&&!/MSIE 8.0/.test(navigator.userAgent);var mode=document.documentMode||0;var setExpr=$.isFunction(document.createElement("div").style.setExpression);$.blockUI=function(opts){install(window,opts)};$.unblockUI=function(opts){remove(window,opts)};$.growlUI=function(title,message,timeout,onClose){var $m=$('<div class="growlUI"></div>');if(title)$m.append("<h1>"+title+"</h1>");if(message)$m.append("<h2>"+message+"</h2>");if(timeout===undefined)timeout=3e3;var callBlock=function(opts){opts=opts||{};$.blockUI({message:$m,fadeIn:typeof opts.fadeIn!=="undefined"?opts.fadeIn:700,fadeOut:typeof opts.fadeOut!=="undefined"?opts.fadeOut:1e3,timeout:typeof opts.timeout!=="undefined"?opts.timeout:timeout,centerY:false,showOverlay:false,onUnblock:onClose,css:$.blockUI.defaults.growlCSS})};callBlock();var nonmousedOpacity=$m.css("opacity");$m.mouseover(function(){callBlock({fadeIn:0,timeout:3e4});var displayBlock=$(".blockMsg");displayBlock.stop();displayBlock.fadeTo(300,1)}).mouseout(function(){$(".blockMsg").fadeOut(1e3)})};$.fn.block=function(opts){if(this[0]===window){$.blockUI(opts);return this}var fullOpts=$.extend({},$.blockUI.defaults,opts||{});this.each(function(){var $el=$(this);if(fullOpts.ignoreIfBlocked&&$el.data("blockUI.isBlocked"))return;$el.unblock({fadeOut:0})});return this.each(function(){if($.css(this,"position")=="static"){this.style.position="relative";$(this).data("blockUI.static",true)}this.style.zoom=1;install(this,opts)})};$.fn.unblock=function(opts){if(this[0]===window){$.unblockUI(opts);return this}return this.each(function(){remove(this,opts)})};$.blockUI.version=2.7;$.blockUI.defaults={message:"<h1>Please wait...</h1>",title:null,draggable:true,theme:false,css:{padding:0,margin:0,width:"30%",top:"40%",left:"35%",textAlign:"center",color:"#000",border:"3px solid #aaa",backgroundColor:"#fff",cursor:"wait"},themedCSS:{width:"30%",top:"40%",left:"35%"},overlayCSS:{backgroundColor:"#000",opacity:.6,cursor:"wait"},cursorReset:"default",growlCSS:{width:"350px",top:"10px",left:"",right:"10px",border:"none",padding:"5px",opacity:.6,cursor:"default",color:"#fff",backgroundColor:"#000","-webkit-border-radius":"10px","-moz-border-radius":"10px","border-radius":"10px"},iframeSrc:/^https/i.test(window.location.href||"")?"javascript:false":"about:blank",forceIframe:false,baseZ:1e3,centerX:true,centerY:true,allowBodyStretch:true,bindEvents:true,constrainTabKey:true,fadeIn:200,fadeOut:400,timeout:0,showOverlay:true,focusInput:true,focusableElements:":input:enabled:visible",onBlock:null,onUnblock:null,onOverlayClick:null,quirksmodeOffsetHack:4,blockMsgClass:"blockMsg",ignoreIfBlocked:false};var pageBlock=null;var pageBlockEls=[];function install(el,opts){var css,themedCSS;var full=el==window;var msg=opts&&opts.message!==undefined?opts.message:undefined;opts=$.extend({},$.blockUI.defaults,opts||{});if(opts.ignoreIfBlocked&&$(el).data("blockUI.isBlocked"))return;opts.overlayCSS=$.extend({},$.blockUI.defaults.overlayCSS,opts.overlayCSS||{});css=$.extend({},$.blockUI.defaults.css,opts.css||{});if(opts.onOverlayClick)opts.overlayCSS.cursor="pointer";themedCSS=$.extend({},$.blockUI.defaults.themedCSS,opts.themedCSS||{});msg=msg===undefined?opts.message:msg;if(full&&pageBlock)remove(window,{fadeOut:0});if(msg&&typeof msg!="string"&&(msg.parentNode||msg.jquery)){var node=msg.jquery?msg[0]:msg;var data={};$(el).data("blockUI.history",data);data.el=node;data.parent=node.parentNode;data.display=node.style.display;data.position=node.style.position;if(data.parent)data.parent.removeChild(node)}$(el).data("blockUI.onUnblock",opts.onUnblock);var z=opts.baseZ;var lyr1,lyr2,lyr3,s;if(msie||opts.forceIframe)lyr1=$('<iframe class="blockUI" style="z-index:'+z++ +';display:none;border:none;margin:0;padding:0;position:absolute;width:100%;height:100%;top:0;left:0" src="'+opts.iframeSrc+'"></iframe>');else lyr1=$('<div class="blockUI" style="display:none"></div>');if(opts.theme)lyr2=$('<div class="blockUI blockOverlay ui-widget-overlay" style="z-index:'+z++ +';display:none"></div>');else lyr2=$('<div class="blockUI blockOverlay" style="z-index:'+z++ +';display:none;border:none;margin:0;padding:0;width:100%;height:100%;top:0;left:0"></div>');if(opts.theme&&full){s='<div class="blockUI '+opts.blockMsgClass+' blockPage ui-dialog ui-widget ui-corner-all" style="z-index:'+(z+10)+';display:none;position:fixed">';if(opts.title){s+='<div class="ui-widget-header ui-dialog-titlebar ui-corner-all blockTitle">'+(opts.title||"&nbsp;")+"</div>"}s+='<div class="ui-widget-content ui-dialog-content"></div>';s+="</div>"}else if(opts.theme){s='<div class="blockUI '+opts.blockMsgClass+' blockElement ui-dialog ui-widget ui-corner-all" style="z-index:'+(z+10)+';display:none;position:absolute">';if(opts.title){s+='<div class="ui-widget-header ui-dialog-titlebar ui-corner-all blockTitle">'+(opts.title||"&nbsp;")+"</div>"}s+='<div class="ui-widget-content ui-dialog-content"></div>';s+="</div>"}else if(full){s='<div class="blockUI '+opts.blockMsgClass+' blockPage" style="z-index:'+(z+10)+';display:none;position:fixed"></div>'}else{s='<div class="blockUI '+opts.blockMsgClass+' blockElement" style="z-index:'+(z+10)+';display:none;position:absolute"></div>'}lyr3=$(s);if(msg){if(opts.theme){lyr3.css(themedCSS);lyr3.addClass("ui-widget-content")}else lyr3.css(css)}if(!opts.theme)lyr2.css(opts.overlayCSS);lyr2.css("position",full?"fixed":"absolute");if(msie||opts.forceIframe)lyr1.css("opacity",0);var layers=[lyr1,lyr2,lyr3],$par=full?$("body"):$(el);$.each(layers,function(){this.appendTo($par)});if(opts.theme&&opts.draggable&&$.fn.draggable){lyr3.draggable({handle:".ui-dialog-titlebar",cancel:"li"})}var expr=setExpr&&(!$.support.boxModel||$("object,embed",full?null:el).length>0);if(ie6||expr){if(full&&opts.allowBodyStretch&&$.support.boxModel)$("html,body").css("height","100%");if((ie6||!$.support.boxModel)&&!full){var t=sz(el,"borderTopWidth"),l=sz(el,"borderLeftWidth");var fixT=t?"(0 - "+t+")":0;var fixL=l?"(0 - "+l+")":0}$.each(layers,function(i,o){var s=o[0].style;s.position="absolute";if(i<2){if(full)s.setExpression("height","Math.max(document.body.scrollHeight, document.body.offsetHeight) - (jQuery.support.boxModel?0:"+opts.quirksmodeOffsetHack+') + "px"');else s.setExpression("height",'this.parentNode.offsetHeight + "px"');if(full)s.setExpression("width",'jQuery.support.boxModel && document.documentElement.clientWidth || document.body.clientWidth + "px"');else s.setExpression("width",'this.parentNode.offsetWidth + "px"');if(fixL)s.setExpression("left",fixL);if(fixT)s.setExpression("top",fixT)}else if(opts.centerY){if(full)s.setExpression("top",'(document.documentElement.clientHeight || document.body.clientHeight) / 2 - (this.offsetHeight / 2) + (blah = document.documentElement.scrollTop ? document.documentElement.scrollTop : document.body.scrollTop) + "px"');s.marginTop=0}else if(!opts.centerY&&full){var top=opts.css&&opts.css.top?parseInt(opts.css.top,10):0;var expression="((document.documentElement.scrollTop ? document.documentElement.scrollTop : document.body.scrollTop) + "+top+') + "px"';s.setExpression("top",expression)}})}if(msg){if(opts.theme)lyr3.find(".ui-widget-content").append(msg);else lyr3.append(msg);if(msg.jquery||msg.nodeType)$(msg).show()}if((msie||opts.forceIframe)&&opts.showOverlay)lyr1.show();if(opts.fadeIn){var cb=opts.onBlock?opts.onBlock:noOp;var cb1=opts.showOverlay&&!msg?cb:noOp;var cb2=msg?cb:noOp;if(opts.showOverlay)lyr2._fadeIn(opts.fadeIn,cb1);if(msg)lyr3._fadeIn(opts.fadeIn,cb2)}else{if(opts.showOverlay)lyr2.show();if(msg)lyr3.show();if(opts.onBlock)opts.onBlock.bind(lyr3)()}bind(1,el,opts);if(full){pageBlock=lyr3[0];pageBlockEls=$(opts.focusableElements,pageBlock);if(opts.focusInput)setTimeout(focus,20)}else center(lyr3[0],opts.centerX,opts.centerY);if(opts.timeout){var to=setTimeout(function(){if(full)$.unblockUI(opts);else $(el).unblock(opts)},opts.timeout);$(el).data("blockUI.timeout",to)}}function remove(el,opts){var count;var full=el==window;var $el=$(el);var data=$el.data("blockUI.history");var to=$el.data("blockUI.timeout");if(to){clearTimeout(to);$el.removeData("blockUI.timeout")}opts=$.extend({},$.blockUI.defaults,opts||{});bind(0,el,opts);if(opts.onUnblock===null){opts.onUnblock=$el.data("blockUI.onUnblock");$el.removeData("blockUI.onUnblock")}var els;if(full)els=$("body").children().filter(".blockUI").add("body > .blockUI");else els=$el.find(">.blockUI");if(opts.cursorReset){if(els.length>1)els[1].style.cursor=opts.cursorReset;if(els.length>2)els[2].style.cursor=opts.cursorReset}if(full)pageBlock=pageBlockEls=null;if(opts.fadeOut){count=els.length;els.stop().fadeOut(opts.fadeOut,function(){if(--count===0)reset(els,data,opts,el)})}else reset(els,data,opts,el)}function reset(els,data,opts,el){var $el=$(el);if($el.data("blockUI.isBlocked"))return;els.each(function(i,o){if(this.parentNode)this.parentNode.removeChild(this)});if(data&&data.el){data.el.style.display=data.display;data.el.style.position=data.position;data.el.style.cursor="default";if(data.parent)data.parent.appendChild(data.el);$el.removeData("blockUI.history")}if($el.data("blockUI.static")){$el.css("position","static")}if(typeof opts.onUnblock=="function")opts.onUnblock(el,opts);var body=$(document.body),w=body.width(),cssW=body[0].style.width;body.width(w-1).width(w);body[0].style.width=cssW}function bind(b,el,opts){var full=el==window,$el=$(el);if(!b&&(full&&!pageBlock||!full&&!$el.data("blockUI.isBlocked")))return;$el.data("blockUI.isBlocked",b);if(!full||!opts.bindEvents||b&&!opts.showOverlay)return;var events="mousedown mouseup keydown keypress keyup touchstart touchend touchmove";if(b)$(document).bind(events,opts,handler);else $(document).unbind(events,handler)}function handler(e){if(e.type==="keydown"&&e.keyCode&&e.keyCode==9){if(pageBlock&&e.data.constrainTabKey){var els=pageBlockEls;var fwd=!e.shiftKey&&e.target===els[els.length-1];var back=e.shiftKey&&e.target===els[0];if(fwd||back){setTimeout(function(){focus(back)},10);return false}}}var opts=e.data;var target=$(e.target);if(target.hasClass("blockOverlay")&&opts.onOverlayClick)opts.onOverlayClick(e);if(target.parents("div."+opts.blockMsgClass).length>0)return true;return target.parents().children().filter("div.blockUI").length===0}function focus(back){if(!pageBlockEls)return;var e=pageBlockEls[back===true?pageBlockEls.length-1:0];if(e)e.focus()}function center(el,x,y){var p=el.parentNode,s=el.style;var l=(p.offsetWidth-el.offsetWidth)/2-sz(p,"borderLeftWidth");var t=(p.offsetHeight-el.offsetHeight)/2-sz(p,"borderTopWidth");if(x)s.left=l>0?l+"px":"0";if(y)s.top=t>0?t+"px":"0"}function sz(el,p){return parseInt($.css(el,p),10)||0}}if(typeof define==="function"&&define.amd&&define.amd.jQuery){define(["jquery"],setup)}else{setup(jQuery)}})();
 
 
 
@@ -276,147 +277,22 @@ return!0},guid:0,compile:function(a,b){return this.sourceNode=[],this.opcodes=[]
       
 	};
 })(window);
-(function(){
-
-  fetch( "https://ip.nf/me.json").then(function(r){return r.json()}).then(function( data ) {
-
-    window.country = data.ip;
-
-    // $("#ip").html(data.ip.ip);
-
-    if(window.$&&$(".ipcountry").length){
-
-      $(".ipcountry").html(window.country.ip+"<br/>"+window.country.city + " (" + window.country.country_code + ")");
-
-    }
-
-    
-
-});
 
 
+(function(win){
+  var loaded =0;
 
-$(document).ready(function(){
-
-  $("body").append(`<style>
-
-.boxcountry{}
-
-.boxcountry .cstate{
-
-  display: flex;
-
-    flex-direction: row;
-
-    justify-content: space-between;
-
+  function init(){
+    $("body").append(`<style>.countrysheet,.countrysheet .body{position:absolute;bottom:0;left:0}.boxcountry .cstate{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:horizontal;-webkit-box-direction:normal;-ms-flex-direction:row;flex-direction:row;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between}.boxcountry .cstate>*{width:33%}@media screen and (max-width:920px){.boxcountry .cstate>*{width:100%}}.countrysheet{height:100%;width:100%;visibility:hidden!important;z-index:10000000000000;-webkit-transition:.3s ease-in;-o-transition:.3s ease-in;transition:.3s ease-in;background-color:rgb(51 51 51 / 19%);-webkit-transform:translateY(100%);-ms-transform:translateY(100%);transform:translateY(100%)}.countrysheet.active{visibility:visible!important;-webkit-transform:translateY(0);-ms-transform:translateY(0);transform:translateY(0)}.countrysheet .body{height:55%;border-radius:24px 24px 0 0;padding:14px;width:100%;background-color:#fff;color:#333;display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column}.countrysheet .btnok{width:100%;text-align:center}.countrysheet .flex{-webkit-box-flex:1;-ms-flex:1;flex:1}
+  
+@media (min-width: 1200px) {
+  .countrysheet .body{
+          width: 50%;
+    margin-left: 25%;
+  }
 }
-
-.boxcountry .cstate>*{
-
-   width:33%;
-
-}
-
-
-
-@media screen and (max-width: 920px) {
-
-  .boxcountry .cstate>*{
-
-   width:100%;
-
-}
-
-}
-
-
-
-/*Modal sheet*/
-
-.countrysheet{
-
-  height:100%;
-
-  width:100%;
-
-  position:absolute;
-
-  bottom:0;
-
-  visibility:hidden!important;
-
-  left:0;
-
-  z-index:10000000000000;
-
-  transition: 0.3s all ease-in;
-
-  background-color:rgb(51 51 51 / 19%);
-
-  transform: translateY(-100%);
-
-}
-
-.countrysheet.active{
-
-  visibility:visible!important;
-
-  transform: translateY(0%);
-
-}
-
-
-
-.countrysheet .body{
-
-   height: 45%;
-
-    border-radius: 24px 24px 0 0;
-
-    padding: 14px;
-
-    position: absolute;
-
-    bottom: 0;
-
-    left: 0;
-
-    width: 100%;
-
-    background-color: #fff;
-
-    color: #333;
-
-    display: flex;
-
-    flex-direction: column;
-
-}
-
-
-
-.countrysheet .btnok{
-
-      width: 100%;
-
-    text-align: center;
-
-}
-
-
-
-.countrysheet .flex{
-
-  flex:1;
-
-}
-
-
-
-  </style>`);
-
-  $("body").append(`<div class="countrysheet">
+    </style>
+  <div class="countrysheet">
 
        <div class="body">
 
@@ -427,7 +303,7 @@ $(document).ready(function(){
          </div>
 
          <div class="countrya flex"></div>
-
+         <div class="countrymap"></div>
          <div>
 
              <button class="btn btn-primary btnok">Chọn</button>
@@ -437,24 +313,76 @@ $(document).ready(function(){
       </div>
 
     </div>`);
+  }
+
+  
+$(document).ready(function(){
+   fetch( "https://ip.nf/me.json").then(function(r){return r.json()}).then(function( data ) {
+
+      win.country = data.ip;
+
+      // $("#ip").html(data.ip.ip);
+
+      if(win.$&&$(".ipcountry").length){
+
+        $(".ipcountry").html(win.country.ip+"<br/>"+win.country.city + " (" + win.country.country_code + ")");
+
+      }
+
+      
+
+  }).catch(function(err){
+
+  });
 
 });
-
+//use for address map for user lcoation
 var ele =null;
+  
+  win.openCountry = function(options){
+    if(loaded==0){
+      loaded=1;
+      init();
+    }
 
-  window.openCountry = function(options){
-
-     var options = $.extend({
-
+     var settings = $.extend({ 
        type:"address"
 
      },options,true);
 
+     //data country
+     settings.callback = function(data){
+         console.log(data);
+         var infomap = $(".countrysheet").data("map");
+         if(infomap&&data.ward_id){
+             picker.mapGoolge.geocode({data:{ 'address': data.address }, callback:function (results, status) {
+              if (status === 'OK') {
+                 console.log(results);
+                if (results[0]) {
+                    // infomap.center({lat:lng:});
+                } else {
+                   
+                  console.log('No results found');
+                }
+              } else {
+                console.log('Geocoder failed due to: ' + status);
+                 
+              }
+               
+            }});
+
+          
+             
+         } 
+     };
+
      if(!ele){
 
-        ele =$(".countrysheet .countrya").country(options); 
+        ele =$(".countrysheet .countrya").country(settings); 
 
      }
+     //detech map
+     
 
 
 
@@ -463,8 +391,13 @@ var ele =null;
 
 
         if(options.callback){
+          var info = ele.data("country").geData();
+          var infomap = $(".countrysheet").data("map");
+          if(infomap){
+             info.gps = infomap.gps();
+          }
 
-          options.callback(ele.data("country").geData());
+          options.callback(info);
 
         }
 
@@ -479,6 +412,24 @@ var ele =null;
         open : function(){
 
            $(".countrysheet").addClass("active");
+           var camvas = $(".countrysheet .countrymap");
+           camvas.height(150);
+           camvas.css("width","100%");
+           var infomap = $(".countrysheet").data("map");
+           if(!infomap){
+              if(!picker.mapGoolge.key){
+                console.log("Please enter api key maps.... picker.mapGoolge.key='your_key'");
+                return;
+              }
+              win.picker.mapGoolge.create({
+                ele: camvas[0]
+              }).then(function(info){
+                $(".countrysheet").data("map",info);
+             });
+           }else{
+              if(google&&google.maps)google.maps.event.trigger(infomap.map, "resize");
+           }
+           
 
            return this;
 
@@ -499,364 +450,193 @@ var ele =null;
   };
 
 $.fn.country= function(options){
-
-      return this.each(function(){
-
-          var settings = $.extend({
-
-            type:"address",
-
-            init : function(a){ },
-
-            callback : function(a){ },
-
-            name:""
-
-          },options,true);
-
-
-
-          var modal = $(this).html(`<div class="boxcountry">
-
-              
-
-            ${settings.type=="address"?`<div class="form-group">
-
-                  <label for="streetssss">Số nhà - Đường - Khu phố</label>
-
-                  <input type="text"  name="${name?`${name}[street]`:"street"}" title="Vui lòng nhập Số nhà - Đường - Khu phố" class="form-control street required street" id="streetssss" style="text-transform: capitalize;" />
-
-                </div>`:""}
-
-               
-
-               <div class="cstate">
-
-                    <div class="form-group">
-
-                  <label for="sddsdfsad">Tỉnh/TP</label>
-
-                  <select name="province_id" class="form-control required province_id" title="Vui lòng chọn Tỉnh/TP" id="sddsdfsad"></select>
-
-                  <input type="hidden" name="${name?`${name}[province]`:"province"}" class="province">
-
-                </div>      
-
-               
-
-                <div class="form-group">
-
-                  <label for="adasss">Quận/Huyện</label>
-
-                  <select name="district_id" class="form-control required district_id" title="Vui lòng chọn Quận/Huyện" id="adasss"></select>
-
-                  <input type="hidden" name="${name?`${name}[district]`:"district"}" class="district">
-
-                </div>                                      
-
-              
-
-                <div class="form-group">
-
-                  <label for="wardsss">Phường/Xã</label>
-
-                  <select name="ward_id" class="form-control required ward_id" title="Vui lòng chọn Phường/Xã" id="wardsss"></select> 
-
-                  <input type="hidden" name="${name?`${name}[ward]`:"ward"}" class="ward">
-
-                </div>    
-
-               </div>
-
-          </div>`);
-
-
-
-          $(this).data("country",this);
-
-
-
-          this.getProvinces = function(){
-
-            return all.map(function(v){
-
-               return {
-
-                  province_id:v.province_id,
-
-                  name:v.name
-
-               }
-
-            });
-
-          };
-
-          this.getDistricts = function(province_id){
-
-            return all["p"+province_id].district.map(function(v){
-
-               return {
-
-                  district_id:v.district_id,
-
-                  name:v.name
-
-               }
-
-            });
-
-          };
-
-          this.getWards = function(province_id,district_id){
-
-            return all["p"+province_id].district["w"+district_id].ward.map(function(v){
-
-               return {
-
-                  ward_id:v.ward_id,
-
-                  name:v.name
-
-               }
-
-            });
-
-          };
-
-          this.geData = function(){
-
-            return{
-
-              province_id: modal.find('select.province_id').val(),
-
-              district_id: modal.find('select.district_id').val(),
-
-              ward_id: modal.find('select.ward_id').val(),
-
-              street: modal.find('.street').val(),
-
-            }
-
-          };
-
-
-
-          this.bindData = function(data){
-
-            if(!data)return;
-
-              var province_id= data.province_id,district_id= data.district_id,ward_id=data.ward_id,street=data.street;
-
-
-
-              if(street){
-
-
-
-                modal.find('input.street').val(street);
-
-              }
-
-
-
-              if(province_id){
-
-                modal.find('select.province_id').val(province_id).trigger("change");
-
-                setTimeout(function(){
-
-                    if(district_id){
-
-                       modal.find('select.district_id').val(district_id).trigger("change");
-
-                      setTimeout(function(){
-
-                          if(ward_id){
-
-                             modal.find('select.ward_id').val(ward_id).trigger("change");
-
-                          }
-
-                      },1000);
-
+ 
+            return this.each(function(){
+                var settings = $.extend({
+                  type:"address",
+                  init : function(){
+
+                  },
+                  name:""
+                },options,true);
+
+
+                var me = this;
+                var modal = $(this).html(`<div class="boxcountry">
+                    
+                  ${settings.type=="address"?`<div class="design-group">
+                        <label for="streetssss">Số nhà - Đường - Khu phố</label>
+                        <input type="text"  name="${name?`${name}[street]`:"street"}" title="Vui lòng nhập Số nhà - Đường - Khu phố" class="street required form-control" id="streetssss" style="text-transform: capitalize;" />
+                      </div>`:""}
+                     
+                     <div class="cstate">
+                          <div class="design-group">
+                        <label for="sddsdfsad">Tỉnh/TP</label>
+                        <select name="province_id" class="required form-control province_id" title="Vui lòng chọn Tỉnh/TP" id="sddsdfsad"></select>
+                        <input type="hidden" name="${name?`${name}[province]`:"province"}" class="province">
+                      </div>      
+                     
+                      <div class="design-group">
+                        <label for="adasss">Quận/Huyện</label>
+                        <select name="district_id" class="required form-control district_id" title="Vui lòng chọn Quận/Huyện" id="adasss"></select>
+                        <input type="hidden" name="${name?`${name}[district]`:"district"}" class="district">
+                      </div>                                      
+                    
+                      <div class="design-group">
+                        <label for="wardsss">Phường/Xã</label>
+                        <select name="ward_id" class="required ward_id form-control" title="Vui lòng chọn Phường/Xã" id="wardsss"></select> 
+                        <input type="hidden" name="${name?`${name}[ward]`:"ward"}" class="ward">
+                      </div>    
+                     </div>
+                </div>`);
+
+                $(this).data("country",this);
+
+                this.getProvinces = function(){
+                  return all.map(function(v){
+                     return {
+                        province_id:v.province_id,
+                        name:v.name
+                     }
+                  });
+                };
+                this.getDistricts = function(province_id){
+                  return all["p"+province_id].district.map(function(v){
+                     return {
+                        district_id:v.district_id,
+                        name:v.name
+                     }
+                  });
+                };
+                this.getWards = function(province_id,district_id){
+                  return all["p"+province_id].district["w"+district_id].ward.map(function(v){
+                     return {
+                        ward_id:v.ward_id,
+                        name:v.name
+                     }
+                  });
+                };
+                this.geData = function(){
+                  return{
+                    province: modal.find('input.province').val(),
+                    province_id: modal.find('select.province_id').val(),
+                    district_id: modal.find('select.district_id').val(),
+                    district: modal.find('input.district').val(),
+                    ward_id: modal.find('select.ward_id').val(),
+                    ward: modal.find('input.ward').val(),
+                    street: modal.find('.street').val(),
+                  }
+                };
+
+                
+                var onChange   = function(){
+                    if(settings.callback){
+                      settings.callback(me.geData());
+                    }
+                };
+
+
+                this.bindData = function(data){
+                  if(!data)return;
+                    var province_id= data.province_id,district_id= data.district_id,ward_id=data.ward_id,street=data.street;
+
+                    if(street){
+
+                      modal.find('input.street').val(street);
                     }
 
-                },1000);
-
-              }
-
-          };
-
-
-
-          this.reset = function(){
-
-            
-
-              modal.find('input.street').val("");
-
-
-
-              if(province_id){
-
-                modal.find('select.province_id').val(province_id).trigger("change");
-
-                setTimeout(function(){
-
-                    if(district_id){
-
-                       modal.find('select.district_id').val(district_id).trigger("change");
-
+                    if(province_id){
+                      modal.find('select.province_id').val(province_id).trigger("change");
                       setTimeout(function(){
-
-                          if(ward_id){
-
-                             modal.find('select.ward_id').val(ward_id).trigger("change");
-
+                          if(district_id){
+                             modal.find('select.district_id').val(district_id).trigger("change");
+                            setTimeout(function(){
+                                if(ward_id){
+                                   modal.find('select.ward_id').val(ward_id).trigger("change");
+                                }
+                            },1000);
                           }
-
                       },1000);
-
                     }
 
-                },1000);
+                    //auto detech city
+                    if(window.country){
+                       var city = window.country.city||window.country.state;
+                       if(city){
+                          switch(city){
+                            case "Ho Chi Minh City":
+                              modal.find('select.province_id').val(50).trigger('change');
+                            break;
+                          } 
+                       }
+                    }
+                };
 
-              }
+                var me = this;
+                var all = null;
 
-          };
+                var url = "https://data.donggiatri.com/country/vn/all.json?t=2";
+                    fetch(url).then(function(r){return r.json()}).then(function(res){
+                      all = res;
 
+                      settings.init.call(me,res);
+                      var select = modal.find('select.province_id').data("province",res);
+                      select.append('<option value="">--Chọn--</option>');
+                      $.each(res,function(i,v){
+                        select.append('<option value="'+v.province_id+'">'+v.name+'</option>');
+                      });
+                      //get district
+                      select.on("change",function(e){
+                        //
+                        modal.find('select.ward_id').html("");
 
+                        var province_id = this.value;
+                        modal.find('input.province').val(this.options[this.selectedIndex].text);
+                        var districts= all["p"+province_id].district;
+                          var district = modal.find('select.district_id').data("district",districts);
+                          district.html("").append('<option value="">--Chọn--</option>');
+                          $.each(districts,function(i,v){
+                            district.append('<option value="'+v.district_id+'">'+v.name+'</option>');
+                          });
+                          //get ward
+                          district.on("change",function(e){
+                            var district_id = this.value;
+                            if(district_id){
+                            var l = modal.find('select.district_id').data("district");
+                            var wards= l["d"+district_id].ward;
+                            modal.find('.district').val(this.options[this.selectedIndex].text);
+                            
+                             
+                              var ward = modal.find('select.ward_id').data("ward",wards);
+                              ward.html("").append('<option value="">--Chọn--</option>');
+                              $.each(wards,function(i,v){
+                                ward.append('<option value="'+v.ward_id+'">'+v.name+'</option>');
+                              });
+                              //get pot
+                              ward.on("change",function(e){
+                                var l = modal.find('select.ward_id').data("ward");
+                                var ward_id = this.value;
+                                var streets= l["w"+ward_id].street;
+                                modal.find('.ward').val(this.options[this.selectedIndex].text);
+                                
+                                onChange();
+                              });
+                                }
 
-          var me = this;
+                              onChange();
+                          });
+                       
+                        
+                          onChange();
+                      });
 
-          var all = null;
-
-          var abcd={};
-
-
-
-          var url = "https://data.donggiatri.com/country/vn/all.json?t=2";
-
-              fetch(url).then(function(r){return r.json()}).then(function(res){
-
-                all = res;
-
-
-
-                settings.init.call(me,res);
-
-                var select = modal.find('select.province_id').data("province",res);
-
-                select.append('<option value="">--Chọn--</option>');
-
-                $.each(res,function(i,v){
-
-                  select.append('<option value="'+v.province_id+'">'+v.name+'</option>');
-
-                });
-
-                //get district
-
-                select.on("change",function(e){
-
-                  var province_id = this.value;
-
-                  abcd.province_id = province_id;
-
-                  abcd.province = this.options[this.selectedIndex].text;
-
-
-
-                  settings.callback(abcd);
-
-
-
-                  modal.find('input.province').val(abcd.province);
-
-                  var districts= all["p"+province_id].district;
-
-                    var district = modal.find('select.district_id').data("district",districts);
-
-                    district.html("").append('<option value="">--Chọn--</option>');
-
-                    $.each(districts,function(i,v){
-
-                      district.append('<option value="'+v.district_id+'">'+v.name+'</option>');
+                      me.bindData(options);
 
                     });
+            });
+        };
+     
 
-                    //get ward
-
-                    district.on("change",function(e){
-
-                      var district_id = this.value;
-
-                      abcd.district_id = district_id;
-
-                      abcd.district = this.options[this.selectedIndex].text;
-
-                      settings.callback(abcd);
-
-
-
-                      modal.find('.district').val(abcd.district);
-
-                      var wards= districts["d"+district_id].ward;
-
-                       
-
-                        var ward = modal.find('select.ward_id').data("ward",wards);
-
-                        ward.html("").append('<option value="">--Chọn--</option>');
-
-                        $.each(wards,function(i,v){
-
-                          ward.append('<option value="'+v.ward_id+'">'+v.name+'</option>');
-
-                        });
-
-                        //get pot
-
-                        ward.on("change",function(e){
-
-                          var ward_id = this.value;
-
-                           abcd.ward_id = ward_id;
-
-                          abcd.ward = this.options[this.selectedIndex].text;
-
-
-
-                          settings.callback(abcd);
-
-                          modal.find('.ward').val(abcd.ward);
-
-                          // var streets= wards["w"+ward_id].street;
-
-                        });
-
-                       
-
-                    });
-
-                  
-
-                });
-
-
-
-                me.bindData(options);
-
-
-
-              });
-
-      });
-
-    };
-
-})();
-
+})(window);
 
 	

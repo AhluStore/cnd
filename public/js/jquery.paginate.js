@@ -22,8 +22,28 @@ function chunk (arr, len) {
   return chunks;
 }
 
-    $.paginate = function(element, options) {
+var __loaded =0;
 
+function init_(){
+    if(__loaded==0){
+      __loaded=1;
+      var str=`
+.paginate-pagination{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-align:center;-ms-flex-align:center;align-items:center}.paginate-pagination ul{margin:20px 0;padding:0;list-style:none;text-align:center}.paginate-pagination ul:after{content:' ';display:table;clear:both}.paginate-pagination ul.second{width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap}.paginate-pagination ul>li{display:inline-block;margin-right:3px}.paginate-pagination ul>li>a.page{display:block;height:30px;width:30px;text-align:center;line-height:30px;border:1px solid #ddd;background:#fff;text-decoration:none;cursor:pointer}.paginate-pagination ul>li>a.page:hover{opacity:.7}.paginate-pagination ul>li>a.page.active{opacity:.7;cursor:default;background-color:#ddd}.paginate-pagination ul>li>a.page-next.deactive,.paginate-pagination ul>li>a.page-prev.deactive{opacity:.7;cursor:default}
+  `;
+          var aa = $("#csscompile");
+          if(aa.length==0){
+           
+             $("body").append(`<style>${str}</style>`);
+          }else{
+             aa.append(str);
+          }
+ 
+    }
+    
+  }
+
+    $.paginate = function(element, options) {
+        init_();
         /*
             #Defaults
         */
@@ -50,7 +70,7 @@ function chunk (arr, len) {
 
         var $element = $(element);
 
-        var curPage, items, offset, maxPage;
+        var curPage, items, offset, maxPage,alldata;
 
         function getData(){
             return plugin.settings.data.filter(function(v){
@@ -147,12 +167,15 @@ function chunk (arr, len) {
                 var aaa =chunk(getData(),plugin.settings.perPage);
 
                 aaa = aaa[page - 1];
-                console.log(aaa);
-
-               $element.html(aaa.map(function(v){
-                    return plugin.settings.onRenderItem(v);
-                }).join(""));
-               $( items ).show();
+                // console.log(aaa);
+                $element.html("");
+                aaa.map(function(v){
+                    v = plugin.settings.onRenderItem(v);
+                    $element.append(v);
+                    return v;
+                });
+               
+               // $( items ).show();
             }else{
                 $( items ).hide();
 
@@ -197,10 +220,11 @@ function chunk (arr, len) {
         };
 
         plugin.reset = function(s) {
-
-            plugin.settings.data.map(function(v){
+            alldata.map(function(v){
                 v.opacity=1;
             });
+            plugin.settings.data = alldata;
+
             plugin.init();
         };
 
@@ -230,18 +254,27 @@ function chunk (arr, len) {
         };
 
         plugin.filters = function(f) {
-            plugin.settings.data.map(f);
+            plugin.settings.data = alldata.filter(function(v){
+               if(f(v)===true){
+                     v.opacity=1;
+                     return true;
+                }
+                return false; 
+            });
             
             plugin.init();
+              
         };
 
         plugin.prepend = function(newdata) {
-
+            alldata = [newdata].concat(alldata);
             plugin.settings.data = [newdata].concat(plugin.settings.data);
             plugin.switchPage(1);
           
         };
         plugin.append = function(newdata) { 
+            alldata.push(newdata);
+
             plugin.settings.data.push(newdata);
  
             plugin.switchPage(1);
@@ -368,6 +401,9 @@ function chunk (arr, len) {
 
         //go
         plugin.settings = $.extend({}, defaults, options);
+        //copy old
+        alldata = plugin.settings.data;
+
         plugin.init();
 
     };

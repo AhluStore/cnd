@@ -88,14 +88,15 @@ if(!window.IframePost){
                                 data = data[keyaccess]; 
                                 if(callback)callback(data);
                               
-                                
-                               var call_ = callback_bridges[data.id_callback];   
-                              if(call_ && data.response){
+                               if(data&&data.id_callback){ 
+                                   var call_ = callback_bridges[data.id_callback];   
+                                  if(call_ && data.response){
 
-                                call_.success.call(callback_bridges,data.response);
-                                if(call_.live==0){
-                                 delete callback_bridges[data.id_callback];
-                                }
+                                    call_.success.call(callback_bridges,data.response);
+                                    if(call_.live==0){
+                                     delete callback_bridges[data.id_callback];
+                                    }
+                                  }
                               }
                                
                             }
@@ -191,7 +192,17 @@ if(!window.IframePost){
                 });
             }
         },2*1000);
-    
+    function domain_from_url(url) {
+    var result
+    var match
+    if (match = url.match(/^(?:https?:\/\/)?(?:[^@\n]+@)?(?:www\.)?([^:\/\n\?\=]+)/im)) {
+        result = match[1]
+        if (match = result.match(/^[^\.]+\.(.+\..+)$/)) {
+            result = match[1]
+        }
+    }
+    return result
+}
     var iframes ={};
     var iframeWindowload = 0;
     var lists = {};
@@ -199,7 +210,7 @@ if(!window.IframePost){
     win.iframeWindow= function (options){
          if(iframeWindowload==0){
             iframeWindowload =1;
-            jQuery("body").append(`<style>
+            var str = `
 .iframewindpowhidden{overflow:hidden}
 .iframewindpow iframe{    border-radius: 8px 8px 0 0;    border: none;}
 .iframewindpow,.iframewindpow iframe{width:100%;height:100%},.iframewindpow iframe{border-radius: 28px;
@@ -216,9 +227,15 @@ if(!window.IframePost){
     .iframewindpow{
         position:fixed;
     }
+    .iframewindpow.silent{
+        visibility: hidden !important;
+        transform: translateY(100%)!important;
+    }
+
     .iframewindpow .flex-body{
             border-radius: 16px 16px 0 0;
     overflow: hidden;
+        height: 100%;
     }
     .iframewindpow.bottom{
             bottom: initial;
@@ -239,21 +256,60 @@ if(!window.IframePost){
     left: 45%;
     }
 
+    .iframewindpow .lder{
+        position: absolute;
+    height: 100%;
+    width: 100%;
+    z-index: 2;
+    align-items: center;
+    display: flex;
+    justify-content: flex-end;
+    flex-direction: column;
+    padding: 64px 0;
+    }
+
+    .iframewindpow .lder .flex{
+            height: 100%;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+        flex-direction: column;
+        flex:1;
+    }
 
     @media   (min-width: 1200px) {
       .iframewindpow .body{
             width: 70%;
             margin-left: 15%;
       }
-    }
-
-    
-            </style>`);
+    }`;
+    var aa = $("#csscompile");
+      if(aa.length==0){ 
+         $("body").append(`<style>${str}</style>`);
+      }else{
+         aa.append(str);
+      }
          }
          options = $.extend({},typeof options=="object"?options:{url:options},true) ;
          options.url = decodeURIComponent(options.url);
 
-         var id = md5(options.url);
+         
+
+         if(!options.renderLoader){
+
+             var img = domain_from_url(options.url);
+             options.renderLoader = function(){
+                return `
+                    <div class="flex">
+                        <img src="https://${img}/logo.png" onerror="$(this).parent().remove();" width="45" height="45" alt="">
+                    </div>
+                    <div>Loading data...</div>
+                `;
+                //https://cdn-icons-png.flaticon.com/128/10117/10117930.png
+             };
+         }
+
+         var id = options.url?md5(options.url):"no"+Date.now();
 
          if(lists[id]){
             return lists[id].open().onActiveUI(); 
@@ -274,7 +330,7 @@ if(!window.IframePost){
                      </div>
 
                      <div class="flex flex-body">
-                        <iframe frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen src="${options.url}" name="${id}" />
+                        
                      </div>
                       
 
@@ -294,20 +350,32 @@ if(!window.IframePost){
                 }
                
              });
-             frame.find("iframe").load(function(){
-                frame.window = this.contentWindow;
-                if(options.callback)options.callback();
 
-                if(win.ADevice){
-                    this.contentWindow.postMessage(encodeURIComponent("ADevice:"+JSON.stringify(win.ADevice)),"*");
-                }
-
-                if(frame.f){
-                    frame.f.call(methods);
-                    delete frame.f;
-                }
+            setTimeout(function(){
+                frame.find(".flex-body").html(`
+                    <div class="lder">${typeof options.renderLoader=="function"?options.renderLoader():options.renderLoader}</div>
+                    <iframe frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen src="${options.url}" name="${id}" />`);
                 
-             });
+
+                frame.find("iframe").load(function(){
+                    frame.find(".lder").hide();
+                    frame.window = this.contentWindow;
+                    frame.name = frame.find("iframe").attr("name");
+                    if(options.callback)options.callback();
+
+                    if(win.ADevice){
+                        this.contentWindow.postMessage(encodeURIComponent("ADevice:"+JSON.stringify(win.ADevice)),"*");
+                    }
+
+                    if(frame.f){
+                        frame.f.call(methods);
+                        delete frame.f;
+                    }
+                    
+                 });
+            },300);
+
+             
          }
         frame.callbacks ={};
          var methods={
@@ -318,23 +386,27 @@ if(!window.IframePost){
                 });
                 return this;
             },
+
             ready : function(f){
                 frame.f = f;
                 return this;
             },
+            showLoader : function(s){
+                 frame.find(".lder").html(s||"..."); 
+                return this;
+            },
             open : function(silent){
-                 history.push(id);
-                setTimeout(function(){
-                    if(!silent){
-                        frame.addClass("active");
-
-                        $("body").addClass("iframewindpowhidden");
-                    }
-                    
-                    if(frame.f){
-                        frame.f.call(methods);
-                    }
-                },500);
+                 //
+                
+                if(!silent){
+                    frame.addClass("active"); 
+                    $("body").addClass("iframewindpowhidden");
+                }
+                
+                if(frame.f){
+                    frame.f.call(methods);
+                }
+               
                 return this;
             },
             close : function(){
@@ -351,7 +423,7 @@ if(!window.IframePost){
             },
             window:function(data){
                 if(frame.window){ 
-                    frame.window.postMessage(data,"*");
+                    frame.window.postMessage(encodeURIComponent(JSON.stringify({bridge:frame.name,response:data})),"*");
                 }
                 return this;
             },
@@ -365,6 +437,19 @@ if(!window.IframePost){
                 if(frame.window){ 
                     frame.window.postMessage("onActiveUI","*");
                 }
+                return this;
+            },
+            message:function(f){
+                
+                    var data = {};
+                    data.id = "message";
+                    data.bridge = frame.name;
+                     
+                    data.callback = f||function(){};
+                    frame.callbacks[data.id] = data;  
+             
+
+                // parent.postMessage(JSON.stringify({bridge:window.name,id:"message",response:{}}),"*")
                 return this;
             },
             send:function(e,data,f){
@@ -382,10 +467,13 @@ if(!window.IframePost){
          };
 
          iframes["frame"+id] = frame;
-         lists[id] = methods;
-         if(methods.settings.silent){
-            lists[id].open(1);
-         }
+
+          history.push(id);
+          console.log("open =>",methods);
+         methods.open(methods.settings.silent);
+        
+
+          lists[id] = methods;
          return methods;
      };
     win.addEventListener("click",function(e){
@@ -447,21 +535,42 @@ if(!window.IframePost){
         }catch(eee){}
 
         if(typeof data =="object"&& data.bridge){
-            
-            if(iframes[data.bridge]){
+            //check all childs
+            var ab = iframes[data.bridge]||iframes["frame"+data.bridge];
+            if(ab){
                
-               //callback
-               if(iframes[data.bridge].callbacks[data.id]){
-                  iframes[data.bridge].callbacks[data.id].callback(data.response);
+               //callback from parent
+               if(ab.callbacks[data.id]){
+                  ab.callbacks[data.id].callback(data.response);
                }
+
                //check console
-               if(iframes[data.bridge].callbacks.console){
-                 iframes[data.bridge].callbacks.console.callback(data);
+               if(ab.callbacks.console){
+                 ab.callbacks.console.callback(data);
                }
        
+            }else{
+                //who call me
+                if(win.top!==win.self && data.bridge==win.name){
+                    myself.map(function(v){
+                        v(data.response,{
+                            send : function(d){
+                                var n = {};
+                                n.bridge = data.bridge;
+                                n.response = d;
+                                event.origin.postMessage(encodeURIComponent(JSON.stringify(n)),"*");
+                            }
+                        });
+                    });
+                }
             }
         }
     });
+      /*
+        
+        
+
+       */
      /**
       * Tell sub sub iframe tel open window
       * @param  {[type]} url [description]
@@ -529,106 +638,55 @@ if(!window.IframePost){
      };
 
 
+     openWindow.Dapp = function(data,f){
+        var d= openWindow(data);
+         
+        d.message(function(data){
+            if(f){
+                f.call(d,data);
+            }
+        }); 
+        return d;
+    };
+
+    //store
+    var myself=[];
+    openWindow.parent = function(data){
+         (win.opener||win.parent).postMessage(JSON.stringify({bridge:win.name,id:"message",response:data}),"*");
+    };
+
+    openWindow.listen = function(f){
+         myself.push(f);
+    };
+    
 })(window);
 }
 
 /*
 
-(function(win){
-var IFrameBridge_events = {};
-win.IFrameBridge = function (options){
-    
-    return new Promise(function(a,b){
-        var id ="d"+Date.now();
-        IFrameBridge_events[id]= {};
-        var window_ = null;
-        var methods ={
+1.main
+var app = openWindow.Dapp({url:"https://wp.donggiatri.click/pos.php"},function(data){
+            //new message
+            console.log("child call me",data);
 
-            send : function(data){
-                var n ={};
-                n[id] = data;
-                window_.postMessage(JSON.stringify(n),"*");
-                return this;
-            },
-            on : function(e,f){
-                if(!IFrameBridge_events[id][e])IFrameBridge_events[id][e]=[];
-                IFrameBridge_events[id][e].push(f);
-                return this;
-            }
-        };
-
-        options.parent.html(`<iframe src="" name="${id}"></iframe>`);
-        options.parent.find("iframe").css({
-          url : options.url,
-          load : function(){
-            window_ = this.contentWindow;
-          }
+            // console.log("i call child:");
+            this.window({name:Date.now()});
         });
 
-        a(methods)
-    });
-};
+        //app.send("e",{},function(res){});
+        //app.window({});
 
-win.IFrameBridge.parent = (function(){
-    var nn = win.name;
-    var window_ = (win.opener||win.parent);
+2.child
+//test call ever
+setInterval(function(){
+    openWindow.parent({time: Date.now()});
+},10*1000);
 
-    win.addEventListener("message",function(evt){
-        var m = evt.data;
+   console.log("0000",openWindow.listen);
+   openWindow.listen(function(data,target){
+      console.log("parent call me",data);
 
-         if(m=="close-iframe"){
-           win.close();
-           return;
-         }
-          
-         if(typeof m=='string'&&m.includes(nn)){
-            var data = null;
-            try{
-                data = JSON.parse(m)[nn];
-            }catch(e){}
-
-            if(typeof data=="object"){
-                console.log(nn+": ",data);
-                $(document).trigger(data.ac,[data]);
-            }
-        }
-    });
-    
-    return {
-      on : function(e,f){
-        $(document).on(e,function(e,data){
-            f(data);
-        });
-      },
-      send : function(data,f){
-         var n ={};
-        n[nn] = data;
-        window_.postMessage(JSON.stringify(n),"*"); 
-      }
-    };
-})();
-
-})(window);
- 
-
-//main frame
-IFrameBridge({url,parent}).then(function(res){
-    res.on("a",function(){
-
-    }); 
-    res.send({},function(r){
-
-    });
-});
-//inside iframe
-
-IFrameBridge.parent().on("",function(res){
-    
-});
-IFrameBridge.parent().send({},function(r){
-    
-});
-
-//////////////////////////////////////////
+      // target.send({})
+   });
  */
 

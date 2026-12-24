@@ -144,14 +144,21 @@
                 
             break;
             case "notification": 
+                // else if(win.showNotification){
+                //     //from website
+                //     win.showNotification(data._authcode);
+                // }else
                 //from app
                 if(win.notificationApp){
                     win.notificationApp(data._authcode);
-                }else if(win.showNotification){
-                    //from website
-                    win.showNotification(data._authcode);
-                }else if(win.Notification){
+                } if(win.Notification){
                     data = data._authcode;
+
+                    var play = function(){
+                        var m= new Audio("https://demo.donggiatri.click/mp3/sms.mp3");
+
+                        return m.play();
+                    };
 
                     var run = function(f){
                         if (Notification.permission === 'granted') {
@@ -180,17 +187,18 @@
                         var title = data.title||data.name||'Hi there!';
                         var body = data.text||data.message||data.body||'How are you doing?';
                         if(ok){
-                             var notify = new Notification(title, $.extend({
+                            data = $.extend({
                                 body: body,
                                 icon: getFavicon(),
-                            },data,true));
+                            },data,true);
+                             var notify = new Notification(title, data);
                             notify.onclick = function(){
                                 if(data.onclick){
                                     data.onclick();
                                 }
 
                                  notify.close();
-                            }
+                            };
                         }else{
                             if(win.toastr){
                                     
@@ -203,6 +211,7 @@
                                 alert(body);
                             }
                         }
+                        play();
                     });
 
                      
@@ -501,11 +510,118 @@
         }
     }
 
+    var old_print = win.print;
+    var prin_callback = null;
+    win.addEventListener('afterprint',function() {
+       if(prin_callback){
+            prin_callback();
+       }
+       prin_callback = null;
+    });
+    win.print = function(s){
+
+        
+
+        return new Promise(function(a,b){
+            prin_callback =a;
+            if(win.ADevice){
+                var html =s|| document.documentElement.outerHTML;
+                if(win.ReactNativeWebView)win.ReactNativeWebView.postMessage('trigger_print:'+encodeURIComponent(html));
+            }else{
+              old_print();  
+            }
+        });
+    };
+
+<<<<<<< Updated upstream
+
+
+=======
+>>>>>>> Stashed changes
+    document.addEventListener("click",function(e) {
+        
+
+        
+<<<<<<< Updated upstream
+        if(win.ADevice || win.AppCode.isPhone()){
+=======
+        if(win.ADevice){
+>>>>>>> Stashed changes
+
+            if(!e.target) { return; }
+            if(!(e.target instanceof Element)) { return; }
+            
+            var target = e.target.closest("a");
+            if(!target || !target.href) { return; }
+          
+<<<<<<< Updated upstream
+            var url= target.getAttribute("href");
+             if(url.includes("https") && !url.includes("data:")){
+                
+                if(target.target!="_blank"){
+                    //check orgin
+                    var origin = document.location.origin;
+                    if(!url.includes(origin)){
+ 
+                        var data = JSON.parse(JSON.stringify(target.dataset));
+                        data.url = url;
+                        data.callback = function(r){
+
+                        };
+
+                        AppCode.open(data);
+                        return false;
+                    }
+                    
+                    
+                }else{
+                    e.preventDefault(); 
+=======
+            var url= target.href;
+             if(url.includes("https")){
+                e.preventDefault(); 
+                if(target.target!="_blank"){
+                    var data = JSON.parse(JSON.stringify(target.dataset));
+                    data.url = url;
+                    data.callback = function(r){
+
+                    };
+
+                    AppCode.open(data);
+                    
+                }else{
+>>>>>>> Stashed changes
+                    if( win.openURL){
+                         win.openURL(url);
+                    }else{
+                        win.open(url);
+                    }
+<<<<<<< Updated upstream
+                    return false;
+                }
+                
+            } 
+=======
+                    
+                }
+                return false;
+            }else{
+                 if( win.openURL){
+                         win.openURL(url);
+                    }else{
+                        win.open(url);
+                    }
+            }
+>>>>>>> Stashed changes
+
+           
+        }
+    },true);
 	win.addEventListener("message",function(e) {
         var key = e.message ? "message" : "data";
         var data = e[key];
 
-        // console.log("appcode: ",data);
+        
         
         try{
             data = decodeURIComponent(data);
@@ -527,7 +643,7 @@
         }
 
         if(typeof data=='object' && data._authcode){
-            
+            // console.log("appcode: ",data);
             
             //check data domain token
             if(data.hash){
@@ -584,6 +700,13 @@
     //////////////////////////////////////////////////////////////////////////////////////////////////////////
     var promiseChain = Promise.resolve();
 	win.AppCode = {
+        isPhone : function(){
+            var n = navigator.appVersion.toLowerCase();
+            if((n.includes("iphone")||n.includes("android")) && win.innerWidth<1023){
+                return true;
+            }
+            return false;
+        },
         isIframe : isiframe,
         isNative : function(){
             return win.ADevice;
@@ -1184,11 +1307,17 @@
                }); 
             }
         },
+       
         open : function(data){
-            if(win.openWindow){
-                return win.openWindow(data);
+            //open webview
+            if(typeof win.dapp=="function"){
+                return dapp(data);
+            }else if(typeof win.webview=="function"){
+                return webview(data);
+            }else if(typeof win.openWindow=="function"){
+                return openWindow(data);
             }else{
-                return win.open(typeof data=='string'?data:data.url);
+                document.location.href = typeof data=="string"?data:data.url;
             } 
         },
         close : function(data){
@@ -1213,7 +1342,7 @@
               };
                 win.addEventListener('popstate', function(event) {
                   // event.state saves the data in the history
-                  console.log('History state change:', event.state);
+                  // console.log('History state change:', event.state);
 
                  
                    

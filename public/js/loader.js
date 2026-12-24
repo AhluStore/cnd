@@ -1,20 +1,103 @@
-$(document).ready(function(){
-  window.eleloader  =function(ele,timer){
-    ele.addClass("loaddata");
-    setTimeout(function(){
-        ele.removeClass("loaddata");
-    },timer||3000);
-  };
-    $.fn.eleloader = function(options){
+(function(win){
+  var loaded = 0;
+  function init(){
+    if(loaded)return;
+    loaded =1; 
+    var str = `.dataloader{}`;
+      var aa = $("#csscompile");
+      if(aa.length==0){
+       
+         $("body").append(`<style>${str}</style>`);
+      }else{
+         aa.append(str);
+      }
+    
+  } 
+  /*
+  
+  Box loader ajax reload
 
-  return this.each(function(){
-      window.eleloader($(this));
+  $("div").dataloader({
+    url:""
   });
-};
 
-	$("body").append(`<style>
-	.loaddata,[data-loader],[data-setbg],[data-lazy]{
-  min-height: 130px;
+  $("div").dataloader({ 
+    onData:function(render){
+       post("url",{},function(rs){
+            render("html text");
+       }); 
+    }
+  });
+   */
+
+  $.fn.dataloader = function(options){
+
+    return this.each(function(){
+      function post(data,f){
+         $.ajax({
+          url: url,
+          async: true,  
+          data: data||{},
+          type:"POST",
+          success: function (json) {
+            try{
+                json= JSON.parse(json);
+            }catch(e){
+                
+            } 
+            if(f)f(json);
+          },
+          error: function(a,b,c){
+              this.success(a.responseText);
+          }
+        }); 
+      }
+       var settings  = $.extend({
+         onData : function(f){
+            post({},f);
+         }
+       },options,true);
+       var ele = $(this);
+       var timer = ele.attr("data-timer");
+       var url =settings.url|| ele.attr("data-loader");
+
+
+       function onResult(html){
+        ele.html(html);
+        ele.removeClass("loaddata");
+       }
+
+       var methods = {};
+       methods.reload = function(){
+          
+          if(timer){
+             setTimeout(function(){
+                ele.addClass("loaddata");
+                settings.onData(onResult);
+             },timer*1);
+          }else{ 
+            ele.addClass("loaddata");
+            settings.onData(onResult);
+          }
+          
+       };
+
+
+       methods.reload();
+       ele.data("dataloader",methods);
+    });
+  };
+})(window);
+(function(win){
+  
+
+var loaded = 0;
+function init(){
+  if(loaded)return;
+  loaded =1; 
+  var str = ` 
+.loaddata,[data-loader],[data-setbg],[data-lazy]{
+  
   position: relative;
   top: 0;
   width: 100%;
@@ -23,6 +106,8 @@ $(document).ready(function(){
 }
 button.loaddata,.btn.loaddata,input[type="submit"]{
       min-height: initial!important;
+   
+        padding-right: 45px;
 }
 .loaddata:before,[data-loader]:before,[data-setbg]:before,[data-lazy]:before{
   content: " ";
@@ -31,11 +116,11 @@ button.loaddata,.btn.loaddata,input[type="submit"]{
     z-index: 1000000000;
     background-position: center;
     background-size: contain;
-    height: 45px;
-    width: 45px;
+    height: 30px;
+    width: 30px;
     display: block;
-    left: 46%;
-    top: 45%;
+    left: 60%;
+    top: 0;
 }
 .loaddata:after,[data-loader]:after{    
  content: " ";
@@ -49,64 +134,61 @@ button.loaddata,.btn.loaddata,input[type="submit"]{
     bottom: 0;
     display: block;
     background-color: rgb(51 51 51 / 39%); 
-}	
-	</style>`);
+}
+.btnloader{
+  position:relative;
+  display:block;
+  -webkit-animation: 0.1s all;
+          animation: 0.1s all;
+}
+button.btnloader,span.btnloader{
+  display:inline-block!important
+}
+.loaddata.btnloader{
+  padding-right: 50px;
+}
+`;
+    var aa = $("#csscompile");
+    if(aa.length==0){
+        
+       $("body").append(`<style>${str}</style>`);
+    }else{
+       aa.append(str);
+    }
+   win.eleloader  =function(ele,timer){
+    ele.addClass("loaddata");
+    setTimeout(function(){
+        ele.removeClass("loaddata");
+    },(timer||1)*1000);
+  };
 
+
+  $(document).on('click','[btnloader]',function(e) {
+    e.preventDefault(); 
+     var ele = $(this);
+    var data = ele.data();
+    win.eleloader(ele,data.timer||3);
+  });
+
+  $.fn.eleloader = function(options){
+
+    return this.each(function(){
+        var ele = $(this);
+        var data = ele.data();
+        win.eleloader(ele,data.timer||3);
+    });
+  };
+} 
+
+	
+  
 
   $(document).on("click",'form button,form input[type="submit"],.btnloader',function(){
-      window.eleloader($(this));
+    init();
+      win.eleloader($(this));
   });
 
-	$.fn.dataloader = function(options){
-
-  return this.each(function(){
-    function post(data,f){
-       $.ajax({
-        url: url,
-        async: true,  
-        data: data||{},
-        type:"POST",
-        success: function (json) {
-          try{
-              json= JSON.parse(json);
-          }catch(e){
-              
-          } 
-          if(f)f(json);
-        },
-        error: function(a,b,c){
-            this.success(a.responseText);
-        }
-      }); 
-    }
-     var settings  = $.extend({
-       onResult : function(){}
-     },options,true);
-     var ele = $(this);
-     var timer = ele.attr("data-timer");
-     var url = ele.attr("data-loader");
-
-
-     
-
-     this.reload = function(){
-        if(url){
-            if(timer){
-               setTimeout(function(){
-                 post({},settings.onResult);
-               },timer*1);
-            }else{
-              post({},settings.onResult);
-            }
-         }
-     };
-
-
-     this.reload();
-     ele.data("dataloader",this);
-  });
-};
-});
+})(window);
 /*
 
  */

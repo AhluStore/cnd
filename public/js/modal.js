@@ -459,141 +459,24 @@ function alertbox(title,message,buttons,f){
 
 
 
-(function(){
+(function(win){
 
-
-
- $(document).ready(function(){
-
-    $('body').append(`<style>
-
-
-
-    .modalsuccess {
-
-background-color: #fff;
-
-    padding: 2em 3em;
-
-    text-align: center;
-
-    border-radius: 0.5em;
-
-      position: fixed;
-
-    z-index: 100000;
-
-    background-color: #fff;
-
-    width: 400px;
-
-    top: 0;
-
-    left: 0;
-
-}
-
-
-
+ var loaded = 0;
+  function init(){
+    if(loaded==0){
+        loaded =1;
+     
+      var str = `.modalsuccess{background-color: #fff;padding: 2em 3em;text-align: center;border-radius: 0.5em;position: fixed;z-index: 100000;background-color: #fff;width: 400px;top: 0;left: 0}.modalsuccess .modal-image{width: 40px;height: 40px;margin: 0 auto;border-radius: 50%;-webkit-box-shadow: 0 0 0 2px #48DB71;box-shadow: 0 0 0 2px #48DB71;padding: 11px 10px 2px;margin-bottom: 2em}.modalsuccess h1{font-size: 1.5em;font-weight: bold;margin-bottom: 0.5em}.modalsuccess p{margin-bottom: 2em;color: #666}.modalsuccess .btn-open{display: none}.modalsuccess .btn-open.is-active{display: block}.modalsuccess button{font-size: 1.25em;font-weight: bold;background-color: #000;border: none;padding: 0.5em 1em;color: #fff;-webkit-box-shadow: 0 0 0 2px #000 inset;box-shadow: 0 0 0 2px #000 inset;border-radius: 0.25em;cursor: pointer;-webkit-transition: background 0.4s ease, color 0.4s ease;-o-transition: background 0.4s ease, color 0.4s ease;transition: background 0.4s ease, color 0.4s ease}.modalsuccess button:hover{-webkit-box-shadow: 0 0 0 2px #000 inset;box-shadow: 0 0 0 2px #000 inset;color: #000;background-color: transparent}`;
+      var aa = $("#csscompile");
+      if(aa.length==0){ 
+         $("body").append(`<style>${str}</style>`);
+      }else{
+         aa.append(str);
+      }
+      
+    }
+  }
  
-
-
-
-.modalsuccess .modal-image {
-
-  width: 40px;
-
-  height: 40px;
-
-  margin: 0 auto;
-
-  border-radius: 50%;
-
-  box-shadow: 0 0 0 2px #48DB71;
-
-  padding: 11px 10px 2px;
-
-  margin-bottom: 2em;
-
-}
-
-
-
-.modalsuccess h1 {
-
-  font-size: 1.5em;
-
-  font-weight: bold;
-
-  margin-bottom: 0.5em;
-
-}
-
-
-
-.modalsuccess p {
-
-  margin-bottom: 2em;
-
-  color: #666;
-
-}
-
-
-
-.modalsuccess .btn-open {
-
-  display: none;
-
-}
-
-.modalsuccess .btn-open.is-active {
-
-  display: block;
-
-}
-
-
-
-.modalsuccess button {
-
-  font-size: 1.25em;
-
-  font-weight: bold;
-
-  background-color: #000;
-
-  border: none;
-
-  padding: 0.5em 1em;
-
-  color: #fff;
-
-  box-shadow: 0 0 0 2px #000 inset;
-
-  border-radius: 0.25em;
-
-  cursor: pointer;
-
-  transition: background 0.4s ease, color 0.4s ease;
-
-}
-
-.modalsuccess button:hover {
-
-  box-shadow: 0 0 0 2px #000 inset;
-
-  color: #000;
-
-  background-color: transparent;
-
-}
-
-
-
-    </style>`);
-
- });
 
  var tlp = function(data){
 
@@ -619,8 +502,8 @@ background-color: #fff;
 
  };
 
-  window.modalSuccess = function(options){
-
+  win.modalSuccess = function(options){
+   init();
     
 
    var ele =  $(tlp(options));
@@ -641,4 +524,4 @@ background-color: #fff;
 
  };
 
-})();
+})(window);

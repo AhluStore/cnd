@@ -1,8 +1,11 @@
 (function(win){
   var loaded =0;
-
+  var __loaded =0;
   function init(){
-    $("body").append(`<style>.countrysheet,.countrysheet .body{position:absolute;bottom:0;left:0}.boxcountry .cstate{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:horizontal;-webkit-box-direction:normal;-ms-flex-direction:row;flex-direction:row;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between}.boxcountry .cstate>*{width:33%}@media screen and (max-width:920px){.boxcountry .cstate>*{width:100%}}.countrysheet{height:100%;width:100%;visibility:hidden!important;z-index:10000000000000;-webkit-transition:.3s ease-in;-o-transition:.3s ease-in;transition:.3s ease-in;background-color:rgb(51 51 51 / 19%);-webkit-transform:translateY(100%);-ms-transform:translateY(100%);transform:translateY(100%)}.countrysheet.active{visibility:visible!important;-webkit-transform:translateY(0);-ms-transform:translateY(0);transform:translateY(0)}.countrysheet .body{height:55%;border-radius:24px 24px 0 0;padding:14px;width:100%;background-color:#fff;color:#333;display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column}.countrysheet .btnok{width:100%;text-align:center}.countrysheet .flex{-webkit-box-flex:1;-ms-flex:1;flex:1}
+    if(__loaded==0){
+      __loaded=1;
+      var str=`
+.countrysheet,.countrysheet .body{position:absolute;bottom:0;left:0}.boxcountry .cstate{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:horizontal;-webkit-box-direction:normal;-ms-flex-direction:row;flex-direction:row;-webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between}.boxcountry .cstate>*{width:33%}@media screen and (max-width:920px){.boxcountry .cstate>*{width:100%}}.countrysheet{height:100%;width:100%;visibility:hidden!important;z-index:10000000000000;-webkit-transition:.3s ease-in;-o-transition:.3s ease-in;transition:.3s ease-in;background-color:rgb(51 51 51 / 19%);-webkit-transform:translateY(100%);-ms-transform:translateY(100%);transform:translateY(100%)}.countrysheet.active{visibility:visible!important;-webkit-transform:translateY(0);-ms-transform:translateY(0);transform:translateY(0)}.countrysheet .body{height:55%;border-radius:24px 24px 0 0;padding:14px;width:100%;background-color:#fff;color:#333;display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column}.countrysheet .btnok{width:100%;text-align:center}.countrysheet .flex{-webkit-box-flex:1;-ms-flex:1;flex:1}
   
 @media (min-width: 1200px) {
   .countrysheet .body{
@@ -10,51 +13,42 @@
     margin-left: 25%;
   }
 }
-    </style>
-  <div class="countrysheet">
+  `;
+          var aa = $("#csscompile");
+          if(aa.length==0){
+           
+             $("body").append(`<style>${str}</style>`);
+          }else{
+             aa.append(str);
+          }
 
-       <div class="body">
+          $("body").append(`
+          <div class="countrysheet">
 
-         <div class="ac" style="text-align: right;">
+               <div class="body">
 
-          <span onclick='$(".countrysheet").removeClass("active")'>Đóng</span>
+                 <div class="ac" style="text-align: right;">
 
-         </div>
+                  <span onclick='$(".countrysheet").removeClass("active")'>Đóng</span>
 
-         <div class="countrya flex"></div>
-         <div class="countrymap"></div>
-         <div>
+                 </div>
 
-             <button class="btn btn-primary btnok">Chọn</button>
+                 <div class="countrya flex"></div>
+                 <div class="countrymap"></div>
+                 <div>
 
-         </div>
+                     <button class="btn btn-primary btnok">Chọn</button>
 
-      </div>
+                 </div>
 
-    </div>`);
+              </div>
+
+            </div>`);
+    }
+    
   }
 
-  
-$(document).ready(function(){
-   fetch( "https://ip.nf/me.json").then(function(r){return r.json()}).then(function( data ) {
-
-      win.country = data.ip;
-
-      // $("#ip").html(data.ip.ip);
-
-      if(win.$&&$(".ipcountry").length){
-
-        $(".ipcountry").html(win.country.ip+"<br/>"+win.country.city + " (" + win.country.country_code + ")");
-
-      }
-
-      
-
-  }).catch(function(err){
-
-  });
-
-});
+ 
 //use for address map for user lcoation
 var ele =null;
   
@@ -62,6 +56,13 @@ var ele =null;
     if(loaded==0){
       loaded=1;
       init();
+      fetch( "https://ipinfo.io/json").then(function(r){return r.json()}).then(function( data ) {
+
+          win.country = data.ip; 
+
+      }).catch(function(err){
+
+      });
     }
 
      var settings = $.extend({ 
@@ -294,7 +295,7 @@ $.fn.country= function(options){
                 var me = this;
                 var all = null;
 
-                var url = "https://data.donggiatri.com/country/vn/all.json?t=2";
+                var url = "https://data.donggiatri.click/country/vn/all.json?t=2";
                     fetch(url).then(function(r){return r.json()}).then(function(res){
                       all = res;
 

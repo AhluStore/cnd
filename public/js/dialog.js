@@ -1,4 +1,15 @@
 (function(win){
+    function getZindex(){
+            var x =0;
+        $("body>div").each(function() {
+            var y = $(this).css("z-index")*1;
+            if(x<y){
+                x= y;
+            }
+        });
+        return x;
+    }
+
     win.showLoader = win.showLoader||function(s){
     $.blockUI({message:s||"Đang xử lý..."});
 
@@ -110,7 +121,13 @@ win.alertDialog = function(title, message, f) {
     width: 90%;
     top: 25%;
     margin: 0 auto;
-}</style>`);
+}
+.alertDialog.medium .modal-content,.alertDialog.small  .modal-content{
+  border-radius: 8px;
+    overflow: hidden;
+}
+
+</style>`);
     }
     var opts = null;
     if(typeof title=="object"){
@@ -131,7 +148,7 @@ win.alertDialog = function(title, message, f) {
             message:str,
             size: 'large',
 
-            className: "modal-flex"
+           className: "modal-flex loaded load"
 
         };
     }
@@ -183,15 +200,21 @@ win.alertDialog = function(title, message, f) {
     opts.onEscape= true;
 
     var dialog = bootbox.dialog(opts);
-
+    dialog.on('shown.bs.modal', function() {
+         dialog.css("z-index",(getZindex()+1)+"!important");
+    });
      
     return new Promise(function(a,b){
-        if(dialog.find(".msg").length==0){
-            dialog.find(".bootbox-body").append(`<div class="msg"></div>`);
-        }
-        a(dialog);
+        
+        dialog.init(function(){
+            if(dialog.find(".msg").length==0){
+                dialog.find(".bootbox-body").append(`<div class="msg"></div>`);
+            }
+            a(dialog); 
+        }); 
     });
 };
+
 win.alertDialog.tools= function(options) {
 
     return $.extend({

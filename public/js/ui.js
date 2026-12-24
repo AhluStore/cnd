@@ -1,4 +1,5 @@
-// Extends functionality of ".css()"
+(function(win){
+    // Extends functionality of ".css()"
 // This could be renamed if you'd like (i.e. "$.fn.cssWithListener = func ...")
 (function() {
     orig = $.fn.css;
@@ -68,10 +69,7 @@ String.prototype.Formloader = function(ok,timer){
        } 
     }
 };
-
-
-setTimeout(function(){
-    $.fn.DataLoader = function(options){
+$.fn.DataLoader = function(options){
 
         return this.each(function(){
             var m = $(this);
@@ -114,23 +112,8 @@ setTimeout(function(){
             } 
         });
     };
-    $("body").append(`<style>
-                [data-loader]{
-            position: relative;
-            min-height: 105px;
-        }
-        [data-loader]:not(.loaded):after{
-            content: " ";
-            height: 100%;
-            width: 100%;
-            position: absolute;
-            z-index: 1000;
-            background: url(https://faucet.donggiatri.com/loader.svg) no-repeat;
-            background-position: center;
-                background-color: rgb(51 51 51 / 6%);
-        }
-    </style>`);
 
+  
     //<div class="" data-loader=""></div>
 
 
@@ -172,4 +155,42 @@ setTimeout(function(){
                });
           }
      }); 
-},100);
+
+
+     var loaded = 0;
+  function init(){
+    if(loaded==0){
+        loaded =1;
+     
+      var str = `
+[data-loader]{
+            position: relative;
+            min-height: 105px;
+        }
+        [data-loader]:not(.loaded):after{
+            content: " ";
+            height: 100%;
+            width: 100%;
+            position: absolute;
+            z-index: 1000;
+            background: url(https://faucet.donggiatri.com/loader.svg) no-repeat;
+            background-position: center;
+                background-color: rgb(51 51 51 / 6%);
+        }`;
+      var aa = $("#csscompile");
+      if(aa.length==0){ 
+         $("body").append(`<style>${str}</style>`);
+      }else{
+         aa.append(str);
+      }
+      
+    }
+  }
+
+
+  $(document).ready(function(){
+    init();
+  });
+ 
+
+})(window);

@@ -21,20 +21,7 @@
     return ""
 
 }
-var loaded = 0;
-  function ready(f){
-      if(loaded==0){
-          loaded = 1;
-          loadJS('https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit',function(){
-            
-          });
-      }
-      if(win.google &&win.google.translate){
-          f();
-      }else{
-          setTimeout(f,1500);
-      }
-  }
+
 
 win.initLanguage = function(){
     ready(function(){
@@ -96,7 +83,16 @@ win.showLanguage = function(lang){
 
   $("body").append(`
 
-    <style>#popuplang,#popuplang #close{text-align:center;box-shadow:0 0 10px 0 #000}#popuplang,.skiptranslate.goog-te-gadget span{display:none}#popuplang{z-index:1000000000;position:fixed;border-radius:5px;z-index:10;height:100%;width:100%;left:0;background-color:rgb(51 51 51 / 55%)}#popuplang #tweet{color:#4099ff}#popuplang #close{position:absolute;background:#000;color:#fff;right:-15px;top:-15px;border-radius:50%;width:30px;height:30px;line-height:30px;font-size:8px;font-weight:700;font-family:'Arial Black',Arial,sans-serif;cursor:pointer}#popuplang .body{height:100%;display:flex;align-items:center;justify-content:center}#popuplang .body-content{background-color:#fff;width:320px;border-radius:8px;position:relative}#popuplang .listl{list-style:none;padding:0}#popuplang .listl li{padding:8px}#popuplang .listl li.active{background-color:orange;color:#fff}.app-tab,body{top:0!important}body>.skiptranslate{display:none!important}.skiptranslate.goog-te-gadget .h{width:70px;position:absolute;background:#f4f7f8;top:0;z-index:10;height:27px}.hid,.skiptranslate.goog-te-gadget{text-indent:-9999px}@media (max-width:768px){#google_translate_element{left:0;text-align:center}}select.goog-te-combo{height:30px;position:relative;top:7px}</style>
+    <style>
+    body {
+  top: 0 !important;
+}
+
+body>.skiptranslate, .goog-logo-link, .gskiptranslate, .goog-te-gadget span, .goog-te-banner-frame, #goog-gt-tt, .goog-te-balloon-frame, div#goog-gt-tt {
+  display: none !important;
+}
+
+    #popuplang,#popuplang #close{text-align:center;box-shadow:0 0 10px 0 #000}#popuplang,.skiptranslate.goog-te-gadget span{display:none!important}#popuplang{z-index:1000000000;position:fixed;border-radius:5px;z-index:10;height:100%;width:100%;left:0;background-color:rgb(51 51 51 / 55%)}#popuplang #tweet{color:#4099ff}#popuplang #close{position:absolute;background:#000;color:#fff;right:-15px;top:-15px;border-radius:50%;width:30px;height:30px;line-height:30px;font-size:8px;font-weight:700;font-family:'Arial Black',Arial,sans-serif;cursor:pointer}#popuplang .body{height:100%;display:flex;align-items:center;justify-content:center}#popuplang .body-content{background-color:#fff;width:320px;border-radius:8px;position:relative}#popuplang .listl{list-style:none;padding:0}#popuplang .listl li{padding:8px}#popuplang .listl li.active{background-color:orange;color:#fff}.app-tab,body{top:0!important}body>.skiptranslate{display:none!important}.skiptranslate.goog-te-gadget .h{width:70px;position:absolute;background:#f4f7f8;top:0;z-index:10;height:27px}.hid,.skiptranslate.goog-te-gadget{text-indent:-9999px}@media (max-width:768px){#google_translate_element{left:0;text-align:center}}select.goog-te-combo{height:30px;position:relative;top:7px}</style>
 
     <div id="popuplang" translate="no">
 
@@ -246,7 +242,22 @@ win.showLanguage = function(lang){
 }
 
 
-
+var loaded = 0;
+  function ready(f){
+      if(loaded==0){
+          loaded = 1;
+          loadJS('https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit',function(){
+            
+          });
+      }else{
+        if(win.google &&win.google.translate){
+            f();
+        }else{
+            setTimeout(f,1500);
+        }
+      }
+      
+  }
 
 
 
